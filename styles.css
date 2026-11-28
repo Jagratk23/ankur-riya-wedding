@@ -192,6 +192,33 @@ body.modal-open {
   background: rgba(179, 140, 54, 0.16);
 }
 
+/* Subtle Low-Opacity Bottom-Right Watermark (Center-Aligned) */
+.card-watermark {
+  position: absolute;
+  bottom: clamp(14px, 4.2cqw, 19px);
+  right: clamp(16px, 4.8cqw, 22px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: clamp(0.68rem, 2.85cqw, 0.76rem);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: 0.02em;
+  color: var(--ink-olive);
+  opacity: 0.38;
+  pointer-events: none;
+  user-select: none;
+}
+
+.card-watermark span {
+  display: block;
+  font-family: "Times New Roman", Times, Georgia, serif;
+}
+
 /* Optical baseline centering for Devanagari text & icons inside all pill buttons */
 .date-calendar-btn svg,
 .gcal-action-btn svg,

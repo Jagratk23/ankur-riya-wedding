@@ -163,6 +163,13 @@
         div.innerHTML = buildLangSwitcherMarkup();
         card.insertBefore(div, card.firstChild);
       }
+      if (!card.querySelector(".card-watermark")) {
+        const wm = document.createElement("div");
+        wm.className = "card-watermark";
+        wm.setAttribute("aria-label", "made by @Jagrat 7869400469");
+        wm.innerHTML = `<span>made by @Jagrat</span><span>7869400469</span>`;
+        card.appendChild(wm);
+      }
     });
 
     document.querySelectorAll(".lang-switcher [data-lang]").forEach((btn) => {
