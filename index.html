@@ -29,19 +29,9 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
-  <!-- Prominent Top-Right Language Switcher (English / हिन्दी) -->
-  <div class="lang-switcher" id="lang-switcher" role="group" aria-label="Language Selection / भाषा चुनें">
-    <button type="button" class="lang-switcher__btn is-active" data-lang="en" aria-pressed="true">
-      English
-    </button>
-    <button type="button" class="lang-switcher__btn" data-lang="hi" aria-pressed="false">
-      हिन्दी
-    </button>
-  </div>
-
   <!-- Falling Rose & Lotus Petals Canvas Overlay (triggered instantly when scroll is tapped) -->
   <canvas id="petals-canvas" class="petals-canvas" aria-hidden="true"></canvas>
 
@@ -274,6 +264,15 @@
     ==================================================================== -->
     <section class="card-stage" id="section-ganesh" aria-label="Shri Ganesh Invocation">
       <article class="invitation-card" data-card="1">
+        <!-- Top-Right Language Switcher Inside Card -->
+        <div class="lang-switcher" id="lang-switcher" role="group" aria-label="Language Selection / भाषा चुनें">
+          <button type="button" class="lang-switcher__btn is-active" data-lang="en" aria-pressed="true">
+            <span class="lang-switcher__label">English</span>
+          </button>
+          <button type="button" class="lang-switcher__btn" data-lang="hi" aria-pressed="false">
+            <span class="lang-switcher__label">हिन्दी</span>
+          </button>
+        </div>
 
         <div class="card-inner card-inner--centered">
           <div class="ganesh-art-wrap anim-item">
@@ -800,7 +799,7 @@
 
         <div class="modal-nav-bar">
           <button type="button" class="modal-step-btn" id="modal-prev-btn" aria-label="Previous celebration">
-            ← Previous
+            <span id="modal-prev-text">← Previous</span>
           </button>
           <a
             href="https://maps.app.goo.gl/zGbaeLN55SBpq4s59"
@@ -809,10 +808,10 @@
             class="modal-map-pill"
             id="modal-maps-link"
           >
-            Directions ↗
+            <span id="modal-maps-text">Directions ↗</span>
           </a>
           <button type="button" class="modal-step-btn" id="modal-next-btn" aria-label="Next celebration">
-            Next →
+            <span id="modal-next-text">Next →</span>
           </button>
         </div>
       </div>
@@ -845,15 +844,15 @@
         <p class="lightbox-caption" id="lightbox-caption"></p>
         <p class="lightbox-subcaption" id="lightbox-subcaption"></p>
         <div class="modal-nav-bar">
-          <button type="button" class="modal-step-btn" id="photo-prev-btn">← Prev</button>
+          <button type="button" class="modal-step-btn" id="photo-prev-btn"><span id="photo-prev-text">← Prev</span></button>
           <span class="lightbox-counter" id="lightbox-counter">1 / 5</span>
-          <button type="button" class="modal-step-btn" id="photo-next-btn">Next →</button>
+          <button type="button" class="modal-step-btn" id="photo-next-btn"><span id="photo-next-text">Next →</span></button>
         </div>
       </div>
     </article>
   </div>
 
-  <script src="js/config.js?v=8"></script>
-  <script src="js/app.js?v=8"></script>
+  <script src="js/config.js?v=10"></script>
+  <script src="js/app.js?v=10"></script>
 </body>
 </html>

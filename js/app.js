@@ -135,14 +135,39 @@
   }
 
   /* --------------------------------------------------------------------------
-     0. TOP-RIGHT LANGUAGE SWITCHER (ENGLISH / हिन्दी)
+     0. TOP-RIGHT LANGUAGE SWITCHER INSIDE EVERY CARD (ENGLISH / हिन्दी)
      -------------------------------------------------------------------------- */
-  function setupLanguageSwitcher() {
-    const switcher = document.getElementById("lang-switcher");
-    if (!switcher) return;
+  function buildLangSwitcherMarkup() {
+    const isHi = currentLang === "hi";
+    return `
+      <button type="button" class="lang-switcher__btn ${!isHi ? "is-active" : ""}" data-lang="en" aria-pressed="${!isHi}">
+        <span class="lang-switcher__label">English</span>
+      </button>
+      <button type="button" class="lang-switcher__btn ${isHi ? "is-active" : ""}" data-lang="hi" aria-pressed="${isHi}">
+        <span class="lang-switcher__label">हिन्दी</span>
+      </button>
+    `;
+  }
 
-    switcher.querySelectorAll("[data-lang]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+  function setupLanguageSwitcher() {
+    // Ensure every .invitation-card and .fullscreen-card has a switcher inside its top-right corner
+    const cardContainers = document.querySelectorAll(
+      ".invitation-card, .fullscreen-card"
+    );
+    cardContainers.forEach((card) => {
+      if (!card.querySelector(".lang-switcher")) {
+        const div = document.createElement("div");
+        div.className = "lang-switcher";
+        div.setAttribute("role", "group");
+        div.setAttribute("aria-label", "Language Selection / भाषा चुनें");
+        div.innerHTML = buildLangSwitcherMarkup();
+        card.insertBefore(div, card.firstChild);
+      }
+    });
+
+    document.querySelectorAll(".lang-switcher [data-lang]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
         const nextLang = btn.getAttribute("data-lang") === "hi" ? "hi" : "en";
         if (nextLang === currentLang) return;
         applyLanguage(nextLang);
@@ -154,9 +179,7 @@
     document.documentElement.lang = currentLang;
     document.title = ui().docTitle;
 
-    const switcher = document.getElementById("lang-switcher");
-    if (!switcher) return;
-    switcher.querySelectorAll("[data-lang]").forEach((btn) => {
+    document.querySelectorAll(".lang-switcher [data-lang]").forEach((btn) => {
       const isMatch = btn.getAttribute("data-lang") === currentLang;
       btn.classList.toggle("is-active", isMatch);
       btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
@@ -330,15 +353,15 @@
     setText("modal-date-label", L.modalDate);
     setText("modal-time-label", L.modalTime);
     setText("modal-venue-label", L.modalVenue);
-    setText("modal-prev-btn", L.modalPrev);
-    setText("modal-maps-link", L.modalDirections);
-    setText("modal-next-btn", L.modalNext);
+    setText("modal-prev-text", L.modalPrev);
+    setText("modal-maps-text", L.modalDirections);
+    setText("modal-next-text", L.modalNext);
 
     // Section 6 & Photo Modal static UI labels
     setText("prewedding-heading", L.preHeading);
     setText("prewedding-subtitle", L.preSubtitle);
-    setText("photo-prev-btn", L.photoPrev);
-    setText("photo-next-btn", L.photoNext);
+    setText("photo-prev-text", L.photoPrev);
+    setText("photo-next-text", L.photoNext);
 
     // Section 7: Send Your Wishes
     if (cfg.wishes) {
@@ -675,7 +698,7 @@
             <p class="event-mini-card__time">${escapeHtml(time)}</p>
             <p class="event-mini-card__venue">${escapeHtml(venue)}</p>
           </div>
-          <span class="event-mini-card__cta">${escapeHtml(L.tapFullCard)}</span>
+          <span class="event-mini-card__cta"><span>${escapeHtml(L.tapFullCard)}</span></span>
         </article>
       `;
       })
@@ -1266,8 +1289,8 @@
      BOOT
      -------------------------------------------------------------------------- */
   document.addEventListener("DOMContentLoaded", () => {
-    syncLanguageSwitcherUI();
     setupLanguageSwitcher();
+    syncLanguageSwitcherUI();
     hydrateContent();
     setupCalendarButtons();
     setupScrollUnroll();
