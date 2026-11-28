@@ -1241,23 +1241,23 @@ select {
   border: 1px solid rgba(191, 52, 72, 0.28);
 }
 
-/* Pre-Wedding Shoot Photo Cards (Jharokha Arch Frame) */
+/* Sweet Memories Photo Cards (Jharokha Arch Frame, Caption-Free) */
 .photo-frame-card {
   flex: 0 0 80%;
-  height: clamp(244px, 74cqw, 304px);
+  height: clamp(262px, 80cqw, 326px);
   scroll-snap-align: center;
   background: rgba(247, 238, 217, 0.93);
   backdrop-filter: blur(4px);
   border: 1.2px solid rgba(179, 140, 54, 0.6);
   border-radius: 82px 82px 12px 12px;
-  padding: 8px 8px 10px;
+  padding: 8px;
   box-shadow:
     0 8px 20px rgba(36, 49, 22, 0.1),
     inset 0 0 0 2px var(--paper-cream);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   text-align: center;
   cursor: pointer;
   transition: transform 0.35s var(--ease-regal);
@@ -1286,6 +1286,7 @@ select {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   display: block;
 }
 
@@ -1903,6 +1904,7 @@ select {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
 }
 
 .lightbox-caption-bar {

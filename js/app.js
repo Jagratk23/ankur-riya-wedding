@@ -29,7 +29,7 @@
       modalPrev: "← Previous",
       modalDirections: "Directions ↗",
       modalNext: "Next →",
-      preHeading: "Pre-Wedding Shoot",
+      preHeading: "Sweet Memories",
       preSubtitle: "Swipe across moments · Tap a frame to view full screen",
       photoTapAria: "Tap to view full screen",
       photoPrev: "← Prev",
@@ -66,7 +66,7 @@
       modalPrev: "← पिछला",
       modalDirections: "दिशा-निर्देश ↗",
       modalNext: "अगला →",
-      preHeading: "प्री-वेडिंग शूट",
+      preHeading: "मधुर यादें",
       preSubtitle: "मधुर पलों को स्वाइप करें · बड़ा देखने हेतु टैप करें",
       photoTapAria: "बड़ा देखने हेतु टैप करें",
       photoPrev: "← पिछला",
@@ -832,44 +832,26 @@
 
     track.innerHTML = galleryItems
       .map((item, idx) => {
-        const caption = t(item, "caption");
-        const subtitle = t(item, "subtitle");
+        const imgSrc = item.loadedUrl || item.src;
         return `
         <figure
           class="photo-frame-card"
           tabindex="0"
           role="button"
-          aria-label="${escapeHtml(caption)} — ${escapeHtml(L.photoTapAria)}"
+          aria-label="Ankur & Riya — Photo ${idx + 1}. ${escapeHtml(L.photoTapAria)}"
           data-photo-idx="${idx}"
         >
           <div class="photo-frame-card__viewport" id="photo-viewport-${idx}">
             ${
-              item.loadedUrl
-                ? `<img class="photo-frame-card__img" src="${escapeHtml(item.loadedUrl)}" alt="${escapeHtml(caption)}" />`
+              imgSrc
+                ? `<img class="photo-frame-card__img" src="${escapeHtml(imgSrc)}" alt="Ankur &amp; Riya — Photo ${idx + 1}" loading="lazy" />`
                 : buildEditorialPlaceholderSVG(idx, firstInit, secondInit)
             }
           </div>
-          <figcaption class="photo-frame-card__caption">
-            <p class="photo-frame-card__title">${escapeHtml(caption)}</p>
-            <p class="photo-frame-card__sub">${escapeHtml(subtitle)}</p>
-          </figcaption>
         </figure>
       `;
       })
       .join("");
-
-    // Attempt loading user's actual photos from images/prewedding/ if not already loaded
-    galleryItems.forEach((item, idx) => {
-      if (!item.loadedUrl && item.src) {
-        tryLoadImage(item.src, (validSrc) => {
-          item.loadedUrl = validSrc;
-          const vp = document.getElementById(`photo-viewport-${idx}`);
-          if (vp) {
-            vp.innerHTML = `<img class="photo-frame-card__img" src="${escapeHtml(validSrc)}" alt="${escapeHtml(t(item, "caption"))}" />`;
-          }
-        });
-      }
-    });
 
     track.querySelectorAll(".photo-frame-card").forEach((frame) => {
       const idx = Number(frame.getAttribute("data-photo-idx")) || 0;
@@ -953,15 +935,12 @@
 
     const firstInit = (cfg.monogram && cfg.monogram.firstInitial) || "A";
     const secondInit = (cfg.monogram && cfg.monogram.secondInitial) || "R";
-    const caption = t(item, "caption");
-    const subtitle = t(item, "subtitle");
+    const imgSrc = item.loadedUrl || item.src;
 
-    stage.innerHTML = item.loadedUrl
-      ? `<img src="${escapeHtml(item.loadedUrl)}" alt="${escapeHtml(caption)}" />`
+    stage.innerHTML = imgSrc
+      ? `<img src="${escapeHtml(imgSrc)}" alt="Ankur &amp; Riya — Photo ${activePhotoIndex + 1}" />`
       : buildEditorialPlaceholderSVG(activePhotoIndex, firstInit, secondInit);
 
-    setText("lightbox-caption", caption);
-    setText("lightbox-subcaption", subtitle);
     setText(
       "lightbox-counter",
       `${activePhotoIndex + 1} / ${galleryItems.length}`
