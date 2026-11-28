@@ -772,11 +772,11 @@ select {
 }
 
 .scroll-parchment__content {
-  padding: clamp(11px, 3.5cqw, 16px) clamp(10px, 3cqw, 15px);
+  padding: clamp(9px, 2.9cqw, 14px) clamp(10px, 3cqw, 15px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(4px, 1.3cqw, 7px);
+  gap: clamp(3px, 1.05cqw, 6px);
 }
 
 .royal-scroll[data-unrolled="true"] .scroll-seal-btn {
@@ -876,6 +876,12 @@ select {
 .date-calendar-btn:focus-visible {
   transform: translateY(-1px);
   background: #eae0c4;
+}
+
+.text-action-btn--date-hint {
+  margin-top: 2px;
+  font-size: clamp(0.84rem, 3.6cqw, 0.94rem);
+  line-height: 1.24;
 }
 
 .gcal-reveal {

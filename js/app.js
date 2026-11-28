@@ -14,6 +14,7 @@
       scrollEyebrow: "Wedding Invitation",
       scrollConj: "&",
       dateLabel: "Auspicious Date",
+      tapDateHint: "Tap to add this date to your calendar",
       venueLabel: "Venue",
       addToGcal: "Add to Google Calendar",
       reroll: "Roll scroll closed",
@@ -51,6 +52,7 @@
       scrollEyebrow: "शुभ विवाह निमंत्रण",
       scrollConj: "एवं",
       dateLabel: "शुभ विवाह तिथि",
+      tapDateHint: "कैलेंडर में यह तिथि जोड़ने हेतु टैप करें",
       venueLabel: "विवाह स्थल",
       addToGcal: "गूगल कैलेंडर में जोड़ें",
       reroll: "निमंत्रण पत्र बंद करें",
@@ -265,6 +267,7 @@
     setText("scroll-eyebrow-text", L.scrollEyebrow);
     setText("scroll-conjunction", L.scrollConj);
     setText("scroll-date-label", L.dateLabel);
+    setText("scroll-date-hint", L.tapDateHint);
     setText("scroll-gcal-text", L.addToGcal);
     setText("scroll-venue-label", L.venueLabel);
     setText("scroll-reroll-btn", L.reroll);
@@ -609,23 +612,39 @@
     const gcalUrl = buildGoogleCalendarUrl();
 
     const pairs = [
-      { btnId: "scroll-date-btn", wrapId: "scroll-gcal-wrap", linkId: "scroll-gcal-link" },
-      { btnId: "families-date-btn", wrapId: "families-gcal-wrap", linkId: "families-gcal-link" }
+      {
+        btnId: "scroll-date-btn",
+        hintId: "scroll-date-hint",
+        wrapId: "scroll-gcal-wrap",
+        linkId: "scroll-gcal-link"
+      },
+      {
+        btnId: "families-date-btn",
+        hintId: "",
+        wrapId: "families-gcal-wrap",
+        linkId: "families-gcal-link"
+      }
     ];
 
-    pairs.forEach(({ btnId, wrapId, linkId }) => {
+    pairs.forEach(({ btnId, hintId, wrapId, linkId }) => {
       const btn = document.getElementById(btnId);
+      const hintBtn = hintId ? document.getElementById(hintId) : null;
       const wrap = document.getElementById(wrapId);
       const link = document.getElementById(linkId);
       if (link) link.href = gcalUrl;
       if (!btn || !wrap) return;
 
-      btn.addEventListener("click", () => {
+      const toggleCalendarReveal = () => {
         const isOpen = wrap.getAttribute("data-open") === "true";
         const nextOpen = !isOpen;
         wrap.setAttribute("data-open", nextOpen ? "true" : "false");
         btn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
-      });
+      };
+
+      btn.addEventListener("click", toggleCalendarReveal);
+      if (hintBtn) {
+        hintBtn.addEventListener("click", toggleCalendarReveal);
+      }
     });
   }
 
