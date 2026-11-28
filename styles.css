@@ -1,0 +1,1895 @@
+/* ==========================================================================
+   ANKUR & RIYA — ROYAL FLORAL INDIAN WEDDING INVITATION
+   Look: Edge-bleeding vibrant Indian botanicals & golden elephant on #fbf5e6
+         cream paper, olive ink, gold accents, crisp Times New Roman
+   Card Geometry: Every section is a strict 9:16 card fitting the phone screen
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --paper-cream: #fbf5e6;
+  --paper-warm: #f4ead2;
+  --paper-pill: #efe6cf;
+  --stage-backdrop: #e5d9bf;
+
+  /* Crisp Olive Ink (High contrast for effortless naked-eye reading) */
+  --ink-deep: #243116;
+  --ink-olive: #31411f;
+  --ink-muted: #465730;
+
+  /* Gold & Vibrant Floral Accents */
+  --gold-deep: #876822;
+  --gold-main: #b38c36;
+  --gold-bright: #d6b462;
+  --gold-border: rgba(164, 132, 58, 0.52);
+  --rose-vibrant: #bf3448;
+  --rose-soft: rgba(191, 52, 72, 0.1);
+
+  /* Typography — Crisp Times New Roman (English) + Noto Serif Devanagari (Hindi) */
+  --font-display: "Times New Roman", Times, Georgia, serif;
+  --font-body: "Times New Roman", Times, Georgia, serif;
+  --font-devanagari: "Noto Serif Devanagari", "Tiro Devanagari Sanskrit", serif;
+
+  /* Motion */
+  --ease-regal: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[lang="hi"] {
+  --font-display: "Noto Serif Devanagari", "Tiro Devanagari Sanskrit", serif;
+  --font-body: "Noto Serif Devanagari", "Tiro Devanagari Sanskrit", serif;
+}
+
+/* Keep Devanagari Shirorekha headline unbroken and upright across all elements in Hindi mode */
+html[lang="hi"] body,
+html[lang="hi"] p,
+html[lang="hi"] span,
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3,
+html[lang="hi"] cite,
+html[lang="hi"] button,
+html[lang="hi"] a,
+html[lang="hi"] input::placeholder,
+html[lang="hi"] textarea::placeholder {
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+html[lang="hi"] .venue-title {
+  font-weight: 700;
+  font-size: clamp(1.64rem, 7.5cqw, 2.1rem);
+}
+
+html[lang="hi"] .wishes-heading {
+  font-weight: 700;
+  font-size: clamp(1.26rem, 5.6cqw, 1.56rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--stage-backdrop);
+  color: var(--ink-olive);
+  font-family: var(--font-body);
+  font-variant-numeric: lining-nums;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: hidden;
+  background-color: var(--stage-backdrop);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(251, 245, 230, 0.72), transparent 70%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(49, 65, 31, 0.02) 0px,
+      rgba(49, 65, 31, 0.02) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petals-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100svh;
+  pointer-events: none;
+  z-index: 95;
+}
+
+/* ==========================================================================
+   PROMINENT TOP-RIGHT LANGUAGE SWITCHER (English | हिन्दी)
+   ========================================================================== */
+
+.lang-switcher {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: 14px;
+  z-index: 130;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(251, 245, 230, 0.98);
+  border: 1.5px solid var(--gold-main);
+  box-shadow:
+    0 0 0 3px rgba(251, 245, 230, 0.92),
+    0 8px 22px rgba(36, 49, 22, 0.28);
+  gap: 2px;
+}
+
+.lang-switcher__btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-deep);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: "Times New Roman", "Noto Serif Devanagari", serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
+}
+
+.lang-switcher__btn[data-lang="hi"] {
+  font-family: "Noto Serif Devanagari", "Tiro Devanagari Sanskrit", serif;
+}
+
+.lang-switcher__btn.is-active {
+  background: var(--ink-deep);
+  color: var(--paper-cream);
+  box-shadow: 0 2px 8px rgba(36, 49, 22, 0.22);
+}
+
+.lang-switcher__btn:not(.is-active):hover {
+  background: rgba(179, 140, 54, 0.16);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* ==========================================================================
+   SCROLLABLE DECK & STRICT 9:16 VIBRANT FLORAL STATIONERY CARDS
+   ========================================================================== */
+
+.invitation-deck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  scroll-snap-type: y proximity;
+}
+
+.card-stage {
+  --stage-pad-x: 10px;
+  --stage-pad-y: 10px;
+  min-height: 100svh;
+  width: 100%;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+}
+
+/* Every section card is strictly 9:16 on #fbf5e6 cream paper with vibrant edge-bleeding corner florals */
+.invitation-card {
+  --avail-w: calc(100vw - (var(--stage-pad-x) * 2));
+  --avail-h: calc(100svh - (var(--stage-pad-y) * 2));
+  width: min(var(--avail-w), calc(var(--avail-h) * 9 / 16), 432px);
+  aspect-ratio: 9 / 16;
+  container-type: inline-size;
+
+  position: relative;
+  background-color: var(--paper-cream);
+  background-image:
+    url("images/art/corner-tr.png"),
+    url("images/art/corner-bl.png");
+  background-position:
+    top right,
+    bottom left;
+  background-size:
+    43% auto,
+    47% auto;
+  background-repeat: no-repeat;
+  border-radius: 16px;
+  border: 1px solid rgba(179, 140, 54, 0.42);
+  box-shadow:
+    0 20px 46px rgba(36, 49, 22, 0.16),
+    0 4px 12px rgba(36, 49, 22, 0.08);
+  overflow: hidden;
+
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition:
+    opacity 0.85s var(--ease-regal),
+    transform 0.85s var(--ease-regal);
+}
+
+.invitation-card.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ==========================================================================
+   INNER CARD SAFE AREA — CENTRALLY ALIGNED WITHIN FLORAL FRAME
+   ========================================================================== */
+
+.card-inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  /* Clears top-right cascading roses/amaltas & bottom-left garden pot/elephant */
+  padding: clamp(58px, 17cqw, 74px) clamp(26px, 7.6cqw, 34px) clamp(104px, 30cqw, 126px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.card-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.card-inner--centered {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(7px, 2.2cqw, 12px);
+}
+
+.card-inner--venue {
+  gap: clamp(9px, 2.8cqw, 14px);
+}
+
+.card-inner--scroll-stage {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(12px, 3.6cqw, 16px);
+}
+
+.card-inner--carousel {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(8px, 2.4cqw, 12px);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.card-inner--carousel .section-header,
+.card-inner--carousel .carousel-controls,
+.card-inner--carousel .gallery-footer {
+  width: 100%;
+  padding-left: clamp(22px, 6.5cqw, 30px);
+  padding-right: clamp(22px, 6.5cqw, 30px);
+}
+
+.card-inner--wishes {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(8px, 2.5cqw, 12px);
+}
+
+/* ==========================================================================
+   STAGGERED SCROLL-INTO-VIEW ANIMATIONS
+   ========================================================================== */
+
+.anim-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.72s var(--ease-regal),
+    transform 0.72s var(--ease-regal);
+  transition-delay: var(--stagger, 0ms);
+}
+
+.invitation-card.is-visible .anim-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   SHARED TYPOGRAPHY & ROSE-LOTUS DIVIDERS
+   ========================================================================== */
+
+.section-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.36rem, 6.2cqw, 1.7rem);
+  line-height: 1.18;
+  letter-spacing: 0.03em;
+  color: var(--ink-deep);
+}
+
+.section-subtitle {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(0.95rem, 4.1cqw, 1.08rem);
+  line-height: 1.32;
+  color: var(--ink-muted);
+}
+
+.lotus-divider {
+  width: clamp(150px, 50cqw, 200px);
+  height: clamp(17px, 5cqw, 22px);
+  flex-shrink: 0;
+}
+
+.lotus-divider--compact {
+  width: clamp(132px, 44cqw, 175px);
+  height: clamp(15px, 4.5cqw, 19px);
+}
+
+.detail-label {
+  display: block;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(0.9rem, 3.85cqw, 1rem);
+  font-weight: 600;
+  color: var(--gold-deep);
+}
+
+/* ==========================================================================
+   SECTION 1: SHRI GANESH CARD (WATERCOLOR ART & WORD-BY-WORD SHLOKA)
+   ========================================================================== */
+
+.ganesh-art-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ganesh-watercolor {
+  width: clamp(114px, 36cqw, 146px);
+  height: clamp(114px, 36cqw, 146px);
+  object-fit: contain;
+}
+
+.sanskrit-mantra {
+  font-family: var(--font-devanagari);
+  font-weight: 700;
+  font-size: clamp(1.42rem, 6.3cqw, 1.76rem);
+  line-height: 1.32;
+  letter-spacing: 0.03em;
+  color: var(--ink-deep);
+}
+
+.shloka-block {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 1.3cqw, 7px);
+  padding: 2px 4px;
+  max-width: 98%;
+}
+
+.shloka-line {
+  font-family: var(--font-devanagari);
+  font-size: clamp(1.02rem, 4.45cqw, 1.18rem);
+  line-height: 1.56;
+  color: var(--ink-olive);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.34em;
+}
+
+.shloka-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(9px);
+  filter: blur(2px);
+  transition:
+    opacity 0.65s var(--ease-regal),
+    transform 0.65s var(--ease-regal),
+    filter 0.65s var(--ease-regal);
+  transition-delay: var(--word-delay, 0ms);
+}
+
+.invitation-card.is-visible .shloka-word {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.shloka-translation {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(0.96rem, 4.15cqw, 1.08rem);
+  line-height: 1.4;
+  color: var(--ink-muted);
+  max-width: 94%;
+}
+
+/* ==========================================================================
+   SECTION 2: INTERACTIVE ROLLED PAPER SCROLL [A R]
+   ========================================================================== */
+
+.royal-scroll {
+  width: 100%;
+  max-width: 95%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.scroll-roller {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  transition: transform 0.8s var(--ease-regal);
+}
+
+.roller-rod {
+  flex: 1;
+  height: clamp(14px, 4.2cqw, 18px);
+  border-radius: 999px;
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    #685227 0%,
+    #cbb06c 26%,
+    #fdf4dc 45%,
+    #b18a39 74%,
+    #4c3b19 100%
+  );
+  border: 1px solid rgba(76, 59, 25, 0.55);
+  box-shadow: 0 5px 12px rgba(36, 49, 22, 0.2);
+  overflow: hidden;
+}
+
+.roller-cap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background: linear-gradient(180deg, #8b6921, #e5c97b 48%, #735518);
+}
+
+.roller-cap--left {
+  left: 0;
+  border-right: 1px solid rgba(56, 44, 16, 0.45);
+}
+
+.roller-cap--right {
+  right: 0;
+  border-left: 1px solid rgba(56, 44, 16, 0.45);
+}
+
+.roller-finial {
+  width: clamp(11px, 3.2cqw, 14px);
+  height: clamp(9px, 2.7cqw, 12px);
+  background: linear-gradient(180deg, #8a671f, #e8cc80 48%, #674b14);
+  border: 1px solid rgba(68, 49, 14, 0.6);
+}
+
+.roller-finial--left {
+  border-radius: 6px 2px 2px 6px;
+  margin-right: -1px;
+}
+
+.roller-finial--right {
+  border-radius: 2px 6px 6px 2px;
+  margin-left: -1px;
+}
+
+.scroll-body-wrapper {
+  width: 92%;
+  position: relative;
+  background:
+    linear-gradient(
+      90deg,
+      #e6d7b3 0%,
+      rgba(251, 245, 230, 0.96) 11%,
+      rgba(253, 249, 239, 0.98) 50%,
+      rgba(251, 245, 230, 0.96) 89%,
+      #e3d3ad 100%
+    );
+  border-left: 1px solid rgba(155, 116, 36, 0.5);
+  border-right: 1px solid rgba(155, 116, 36, 0.5);
+  box-shadow:
+    inset 0 10px 14px -8px rgba(36, 49, 22, 0.2),
+    inset 0 -10px 14px -8px rgba(36, 49, 22, 0.2),
+    0 10px 24px rgba(36, 49, 22, 0.12);
+}
+
+.scroll-seal-btn {
+  width: 100%;
+  height: clamp(120px, 35cqw, 146px);
+  border: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(155, 116, 36, 0.15) 0%,
+      rgba(255, 252, 244, 0.72) 38%,
+      rgba(241, 229, 199, 0.55) 68%,
+      rgba(148, 111, 33, 0.2) 100%
+    );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    height 0.72s var(--ease-regal),
+    opacity 0.42s ease;
+}
+
+.silk-ribbon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(28px, 8.2cqw, 36px);
+  background: linear-gradient(
+    90deg,
+    #8c2130 0%,
+    #b83244 24%,
+    #cf4356 50%,
+    #b83244 76%,
+    #8c2130 100%
+  );
+  border-left: 1.5px solid var(--gold-bright);
+  border-right: 1.5px solid var(--gold-bright);
+  box-shadow: 0 0 14px rgba(36, 49, 22, 0.22);
+}
+
+.monogram-medallion {
+  position: relative;
+  z-index: 2;
+  width: clamp(82px, 24.5cqw, 100px);
+  height: clamp(82px, 24.5cqw, 100px);
+  border-radius: 50%;
+  padding: 5px;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #f2dd9a 0%,
+    #cda349 46%,
+    #977020 88%,
+    #785714 100%
+  );
+  box-shadow:
+    0 8px 20px rgba(36, 49, 22, 0.28),
+    0 0 0 3px rgba(251, 245, 230, 0.82),
+    0 0 0 4px rgba(179, 140, 54, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: sealBreathe 3.2s ease-in-out infinite;
+  transition: transform 0.35s var(--ease-regal);
+}
+
+.scroll-seal-btn:hover .monogram-medallion,
+.scroll-seal-btn:focus-visible .monogram-medallion {
+  transform: scale(1.05);
+}
+
+@keyframes sealBreathe {
+  0%, 100% {
+    box-shadow:
+      0 8px 20px rgba(36, 49, 22, 0.26),
+      0 0 0 3px rgba(251, 245, 230, 0.8),
+      0 0 0 4px rgba(179, 140, 54, 0.52);
+  }
+  50% {
+    box-shadow:
+      0 10px 26px rgba(179, 140, 54, 0.45),
+      0 0 0 4px rgba(251, 245, 230, 0.94),
+      0 0 0 6px rgba(179, 140, 54, 0.68);
+  }
+}
+
+.monogram-medallion__ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #fdf8ec, #f2e5c6);
+  border: 1.5px dashed rgba(148, 111, 33, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.monogram-letters {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intertwined-monogram {
+  display: block;
+  overflow: visible;
+}
+
+.intertwined-monogram--seal {
+  width: clamp(54px, 16.5cqw, 66px);
+  height: auto;
+}
+
+.intertwined-monogram--crest {
+  width: clamp(52px, 16cqw, 64px);
+  height: auto;
+}
+
+.intertwined-monogram--placeholder {
+  width: 50px;
+  height: auto;
+}
+
+.scroll-parchment {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    grid-template-rows 0.85s var(--ease-regal),
+    opacity 0.55s ease;
+}
+
+.scroll-parchment__inner {
+  overflow: hidden;
+}
+
+.scroll-parchment__content {
+  padding: clamp(11px, 3.5cqw, 16px) clamp(10px, 3cqw, 15px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(4px, 1.3cqw, 7px);
+}
+
+.royal-scroll[data-unrolled="true"] .scroll-seal-btn {
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.royal-scroll[data-unrolled="true"] .scroll-parchment {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0.05s, 0.18s;
+}
+
+.scroll-crest-monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scroll-eyebrow {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.94rem, 4.1cqw, 1.08rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rose-vibrant);
+}
+
+.couple-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.couple-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 6.9cqw, 1.92rem);
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  color: var(--ink-deep);
+}
+
+.couple-conjunction {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(1rem, 4.3cqw, 1.18rem);
+  color: var(--gold-deep);
+  line-height: 1.08;
+}
+
+.scroll-details {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(3px, 1.2cqw, 6px);
+  padding-top: 4px;
+  border-top: 1px solid rgba(179, 140, 54, 0.34);
+}
+
+.scroll-detail-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.date-calendar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1.2px solid var(--gold-main);
+  background: rgba(244, 234, 210, 0.92);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.9rem, 3.9cqw, 1.04rem);
+  letter-spacing: 0.03em;
+  color: var(--ink-deep);
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(36, 49, 22, 0.09);
+  transition: transform 0.22s var(--ease-regal), background-color 0.22s ease;
+}
+
+.date-calendar-btn svg {
+  color: var(--gold-deep);
+  flex-shrink: 0;
+}
+
+.date-calendar-btn:hover,
+.date-calendar-btn:focus-visible {
+  transform: translateY(-1px);
+  background: #eae0c4;
+}
+
+.gcal-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    grid-template-rows 0.36s var(--ease-regal),
+    opacity 0.28s ease;
+}
+
+.gcal-reveal[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gcal-reveal__inner {
+  overflow: hidden;
+  padding-top: 4px;
+}
+
+.gcal-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1.2px solid #8c7b48;
+  background: var(--ink-olive);
+  color: var(--paper-cream);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(0.84rem, 3.65cqw, 0.96rem);
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(36, 49, 22, 0.16);
+  transition: transform 0.22s var(--ease-regal), background-color 0.22s ease;
+}
+
+.gcal-action-btn:hover,
+.gcal-action-btn:focus-visible {
+  transform: translateY(-1px);
+  background: var(--ink-deep);
+}
+
+.detail-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink-deep);
+}
+
+.detail-value--heading {
+  font-size: clamp(0.94rem, 4.05cqw, 1.08rem);
+  letter-spacing: 0.03em;
+}
+
+.detail-value--venue {
+  font-size: clamp(0.86rem, 3.7cqw, 0.98rem);
+  line-height: 1.3;
+  max-width: 96%;
+  margin: 0 auto;
+}
+
+.gold-diamond {
+  font-size: 0.68rem;
+  color: var(--rose-vibrant);
+  line-height: 1;
+}
+
+.scroll-reroll-link {
+  margin-top: 2px;
+  background: none;
+  border: 0;
+  border-bottom: 1px dotted rgba(135, 104, 34, 0.7);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(0.86rem, 3.7cqw, 0.96rem);
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.scroll-tap-prompt {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(0.98rem, 4.2cqw, 1.1rem);
+  font-weight: 600;
+  color: var(--ink-olive);
+  background: rgba(251, 245, 230, 0.8);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   SECTION 3: "WITH THE BLESSINGS OF"
+   ========================================================================== */
+
+.sacred-diya-art {
+  width: clamp(104px, 33cqw, 136px);
+  height: auto;
+  object-fit: contain;
+}
+
+.blessings-elders {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 2.4cqw, 13px);
+  padding: clamp(5px, 1.8cqw, 9px) 4px;
+  width: 100%;
+}
+
+.elder-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.02rem, 4.5cqw, 1.2rem);
+  line-height: 1.36;
+  letter-spacing: 0.03em;
+  color: var(--ink-deep);
+  max-width: 96%;
+  text-wrap: balance;
+}
+
+.elder-ornament {
+  font-size: 0.9rem;
+  color: var(--rose-vibrant);
+}
+
+.blessings-closing {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(0.98rem, 4.2cqw, 1.12rem);
+  line-height: 1.42;
+  color: var(--ink-muted);
+  max-width: 92%;
+}
+
+/* ==========================================================================
+   SECTION 4: THE FAMILIES
+   ========================================================================== */
+
+.eyebrow-caps {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(0.96rem, 4.15cqw, 1.1rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.parents-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(3px, 1.1cqw, 6px);
+  max-width: 88%;
+}
+
+.parent-names {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.98rem, 4.35cqw, 1.15rem);
+  line-height: 1.38;
+  letter-spacing: 0.03em;
+  color: var(--ink-deep);
+  max-width: 96%;
+  text-wrap: balance;
+}
+
+.parents-ampersand {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(0.96rem, 4.15cqw, 1.08rem);
+  font-weight: 600;
+  color: var(--rose-vibrant);
+}
+
+.invitation-phrase {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(0.98rem, 4.2cqw, 1.1rem);
+  line-height: 1.34;
+  color: var(--ink-muted);
+  max-width: 92%;
+}
+
+.families-couple-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.54rem, 7.1cqw, 1.96rem);
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  color: var(--ink-deep);
+}
+
+.families-weds {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.02rem, 4.35cqw, 1.18rem);
+  color: var(--gold-deep);
+}
+
+.families-subnote {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(0.95rem, 4.1cqw, 1.06rem);
+  line-height: 1.32;
+  color: var(--ink-muted);
+  max-width: 92%;
+}
+
+.families-date-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.families-date-seal {
+  margin-top: 2px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1.2px solid var(--gold-main);
+  background: rgba(244, 234, 210, 0.9);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.9rem, 3.95cqw, 1.04rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-regal), background-color 0.22s ease;
+}
+
+.families-date-seal svg {
+  color: var(--gold-deep);
+  flex-shrink: 0;
+}
+
+.families-date-seal:hover,
+.families-date-seal:focus-visible {
+  transform: translateY(-1px);
+  background: #eae0c4;
+}
+
+.seal-dot {
+  color: var(--rose-vibrant);
+}
+
+/* ==========================================================================
+   SECTION 5 & 6: HORIZONTAL SWIPE ROWS (CELEBRATIONS & PRE-WEDDING PHOTOS)
+   ========================================================================== */
+
+.swipe-row {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  gap: clamp(12px, 3.6cqw, 16px);
+  padding: clamp(4px, 1.2cqw, 8px) 9%;
+  width: 100%;
+  flex: 0 1 auto;
+  align-items: center;
+  scrollbar-width: none;
+}
+
+.swipe-row--photos {
+  padding-left: 10%;
+  padding-right: 10%;
+}
+
+.swipe-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Individual Celebration Swipe Card */
+.event-mini-card {
+  flex: 0 0 82%;
+  height: clamp(256px, 78cqw, 318px);
+  scroll-snap-align: center;
+  background: rgba(251, 245, 230, 0.92);
+  backdrop-filter: blur(4px);
+  border: 1.2px solid rgba(179, 140, 54, 0.62);
+  border-radius: 16px;
+  box-shadow:
+    0 8px 22px rgba(36, 49, 22, 0.1),
+    inset 0 0 0 3px rgba(251, 245, 230, 0.95);
+  padding: clamp(10px, 3.2cqw, 15px) clamp(12px, 3.5cqw, 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 1.6cqw, 8px);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-regal);
+}
+
+.event-mini-card:hover,
+.event-mini-card:focus-visible {
+  transform: translateY(-3px);
+  outline: none;
+}
+
+.event-mini-card__art {
+  width: clamp(94px, 29cqw, 122px);
+  height: clamp(78px, 24cqw, 102px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.event-watercolor-art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.event-photo-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--gold-border);
+}
+
+.event-mini-card__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.16rem, 5.1cqw, 1.38rem);
+  line-height: 1.16;
+  color: var(--ink-deep);
+}
+
+.event-mini-card__meta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(179, 140, 54, 0.34);
+}
+
+.event-mini-card__date {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.96rem, 4.2cqw, 1.1rem);
+  color: var(--ink-deep);
+}
+
+.event-mini-card__time {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(0.92rem, 4cqw, 1.04rem);
+  color: var(--ink-olive);
+}
+
+.event-mini-card__venue {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(0.92rem, 4cqw, 1.04rem);
+  color: var(--ink-muted);
+}
+
+.event-mini-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(0.88rem, 3.8cqw, 0.98rem);
+  font-weight: 600;
+  color: var(--rose-vibrant);
+  padding: 3px 13px;
+  border-radius: 999px;
+  background: var(--rose-soft);
+  border: 1px solid rgba(191, 52, 72, 0.28);
+}
+
+/* Pre-Wedding Shoot Photo Cards (Jharokha Arch Frame) */
+.photo-frame-card {
+  flex: 0 0 80%;
+  height: clamp(244px, 74cqw, 304px);
+  scroll-snap-align: center;
+  background: rgba(247, 238, 217, 0.93);
+  backdrop-filter: blur(4px);
+  border: 1.2px solid rgba(179, 140, 54, 0.6);
+  border-radius: 82px 82px 12px 12px;
+  padding: 8px 8px 10px;
+  box-shadow:
+    0 8px 20px rgba(36, 49, 22, 0.1),
+    inset 0 0 0 2px var(--paper-cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-regal);
+}
+
+.photo-frame-card:hover,
+.photo-frame-card:focus-visible {
+  transform: translateY(-3px);
+  outline: none;
+}
+
+.photo-frame-card__viewport {
+  flex: 1;
+  width: 100%;
+  border-radius: 74px 74px 8px 8px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(179, 140, 54, 0.45);
+  background: var(--paper-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-frame-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-placeholder-art {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    var(--paper-cream)
+    url("images/art/card-stationery-bg.jpg")
+    center / cover
+    no-repeat;
+}
+
+.placeholder-monogram-circle {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 1.2px solid var(--gold-main);
+  background: rgba(251, 245, 230, 0.94);
+  box-shadow: 0 4px 14px rgba(36, 49, 22, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--ink-deep);
+}
+
+.photo-frame-card__caption {
+  padding-top: 6px;
+  text-align: center;
+}
+
+.photo-frame-card__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.96rem, 4.2cqw, 1.1rem);
+  color: var(--ink-deep);
+}
+
+.photo-frame-card__sub {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(0.88rem, 3.8cqw, 0.98rem);
+  color: var(--ink-muted);
+}
+
+/* Carousel Dots & Upload Pill */
+.carousel-controls,
+.gallery-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-deep);
+  background: rgba(251, 245, 230, 0.8);
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.3s var(--ease-regal), background-color 0.3s ease;
+}
+
+.carousel-dot.is-active {
+  width: 22px;
+  background: var(--rose-vibrant);
+  border-color: var(--rose-vibrant);
+}
+
+.upload-photos-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(135, 104, 34, 0.6);
+  background: rgba(251, 245, 230, 0.92);
+  font-family: var(--font-display);
+  font-size: clamp(0.86rem, 3.75cqw, 0.96rem);
+  font-weight: 700;
+  color: var(--ink-deep);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   SECTION 7: SEND YOUR WISHES ("FOR ANKUR AND RIYA")
+   ========================================================================== */
+
+.wishes-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.wishes-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.38rem, 6.2cqw, 1.74rem);
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: var(--ink-deep);
+}
+
+.wishes-header .venue-eyebrow {
+  font-size: clamp(0.84rem, 3.65cqw, 0.96rem);
+  letter-spacing: 0.13em;
+}
+
+.wishes-form {
+  width: 92%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(7px, 2.2cqw, 10px);
+}
+
+.wishes-field {
+  width: 100%;
+  display: block;
+}
+
+.wishes-field input,
+.wishes-field textarea {
+  width: 100%;
+  padding: clamp(8px, 2.5cqw, 10px) 13px;
+  border-radius: 9px;
+  border: 1px solid rgba(164, 142, 88, 0.48);
+  background: rgba(254, 252, 246, 0.92);
+  backdrop-filter: blur(4px);
+  font-family: var(--font-body);
+  font-size: clamp(0.94rem, 4.05cqw, 1.05rem);
+  color: var(--ink-deep);
+  text-align: left;
+  outline: none;
+  resize: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wishes-field textarea {
+  line-height: 1.38;
+}
+
+.wishes-field input::placeholder,
+.wishes-field textarea::placeholder {
+  font-family: var(--font-body);
+  font-style: italic;
+  color: rgba(84, 96, 62, 0.68);
+}
+
+.wishes-field input:focus,
+.wishes-field textarea:focus {
+  border-color: var(--gold-main);
+  box-shadow: 0 0 0 2px rgba(179, 140, 54, 0.18);
+}
+
+.btn-wishes-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: clamp(8px, 2.5cqw, 10px) clamp(22px, 6.8cqw, 28px);
+  border-radius: 999px;
+  border: 1.2px solid #8c7b48;
+  background: var(--paper-pill);
+  color: var(--ink-deep);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(0.96rem, 4.15cqw, 1.08rem);
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(36, 49, 22, 0.08);
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-regal), background-color 0.22s ease;
+}
+
+.btn-wishes-send svg {
+  color: var(--gold-deep);
+}
+
+.btn-wishes-send:hover,
+.btn-wishes-send:focus-visible {
+  transform: translateY(-1.5px);
+  background: #eae0c4;
+}
+
+.wishes-feedback {
+  min-height: 0;
+  font-style: italic;
+  font-size: clamp(0.84rem, 3.65cqw, 0.94rem);
+  font-weight: 600;
+  color: var(--ink-olive);
+}
+
+.wishes-feedback:empty {
+  display: none;
+}
+
+.wishes-list {
+  width: 92%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(7px, 2.1cqw, 9px);
+  max-height: clamp(142px, 43cqw, 178px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.wishes-list::-webkit-scrollbar {
+  display: none;
+}
+
+.wish-card {
+  width: 100%;
+  padding: clamp(7px, 2.2cqw, 10px) 12px;
+  background: rgba(254, 252, 246, 0.84);
+  backdrop-filter: blur(4px);
+  border-left: 2.5px solid rgba(164, 142, 88, 0.56);
+  border-radius: 2px 8px 8px 2px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wish-card__quote {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(0.88rem, 3.85cqw, 1rem);
+  line-height: 1.34;
+  color: var(--ink-olive);
+}
+
+.wish-card__author {
+  font-style: normal;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(0.76rem, 3.25cqw, 0.86rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+/* ==========================================================================
+   SECTION 8: THE VENUE CARD (RAMBAGH PALACE LUXURY STYLE) & PILL BUTTONS
+   ========================================================================== */
+
+.venue-eyebrow {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(0.94rem, 4.05cqw, 1.08rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.venue-visual[hidden] {
+  display: none !important;
+}
+
+.venue-photo {
+  width: 84%;
+  max-height: clamp(100px, 31cqw, 134px);
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--gold-border);
+}
+
+.venue-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.78rem, 8.2cqw, 2.28rem);
+  line-height: 1.12;
+  letter-spacing: 0.05em;
+  color: var(--ink-deep);
+}
+
+.venue-address {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(1.06rem, 4.55cqw, 1.2rem);
+  color: var(--ink-olive);
+  line-height: 1.35;
+}
+
+.venue-city {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(1.06rem, 4.55cqw, 1.2rem);
+  color: var(--ink-olive);
+  margin-top: -4px;
+}
+
+.venue-note {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(1rem, 4.3cqw, 1.14rem);
+  line-height: 1.38;
+  color: var(--ink-muted);
+  max-width: 88%;
+  margin-top: 4px;
+}
+
+.venue-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Double-Ringed Champagne & Olive-Gold Pill Button (matching reference image) */
+.btn-royal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  max-width: 268px;
+  padding: clamp(11px, 3.3cqw, 14px) 20px;
+  border-radius: 999px;
+  border: 1.2px solid #8c7b48;
+  background: var(--paper-pill);
+  color: var(--ink-deep);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(0.98rem, 4.25cqw, 1.12rem);
+  letter-spacing: 0.03em;
+  box-shadow:
+    0 0 0 5px rgba(251, 245, 230, 0.95),
+    0 0 0 6.5px rgba(179, 140, 54, 0.25),
+    0 8px 20px rgba(36, 49, 22, 0.12);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-regal), background-color 0.25s ease;
+}
+
+.btn-royal svg {
+  color: var(--gold-deep);
+}
+
+.btn-royal:hover,
+.btn-royal:focus-visible {
+  transform: translateY(-1.5px);
+  background: #eae0c4;
+}
+
+.btn-royal--compact {
+  max-width: 100%;
+  padding: 6px 14px;
+  font-size: clamp(0.9rem, 3.9cqw, 1rem);
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(36, 49, 22, 0.1);
+}
+
+.text-action-btn {
+  background: none;
+  border: 0;
+  border-bottom: 1px dotted rgba(70, 87, 48, 0.7);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(0.94rem, 4.05cqw, 1.06rem);
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  padding-bottom: 1px;
+}
+
+/* ==========================================================================
+   FULL-SCREEN MODALS (CELEBRATION FULL-SCREEN CARD & PHOTO LIGHTBOX)
+   ========================================================================== */
+
+.fullscreen-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  animation: modalFadeIn 0.32s var(--ease-regal);
+}
+
+.fullscreen-modal[hidden] {
+  display: none !important;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fullscreen-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 32, 14, 0.74);
+  backdrop-filter: blur(5px);
+}
+
+.fullscreen-card {
+  --avail-w: calc(100vw - 20px);
+  --avail-h: calc(100svh - 20px);
+  width: min(var(--avail-w), calc(var(--avail-h) * 9 / 16), 432px);
+  aspect-ratio: 9 / 16;
+  container-type: inline-size;
+
+  position: relative;
+  z-index: 2;
+  background-color: var(--paper-cream);
+  background-image:
+    url("images/art/corner-tr.png"),
+    url("images/art/corner-bl.png");
+  background-position:
+    top right,
+    bottom left;
+  background-size:
+    43% auto,
+    47% auto;
+  background-repeat: no-repeat;
+  border-radius: 16px;
+  border: 1.5px solid var(--gold-main);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  animation: cardPopIn 0.42s var(--ease-regal);
+}
+
+@keyframes cardPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-border);
+  background: rgba(251, 245, 230, 0.96);
+  color: var(--ink-deep);
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(36, 49, 22, 0.16);
+}
+
+.fullscreen-card__body {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  padding: clamp(54px, 16cqw, 68px) clamp(26px, 7.6cqw, 34px) clamp(114px, 32cqw, 134px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1.5cqw, 8px);
+  text-align: center;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.modal-art-stage {
+  width: clamp(120px, 38cqw, 156px);
+  height: clamp(94px, 30cqw, 124px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-event-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 5.8cqw, 1.62rem);
+  color: var(--ink-deep);
+}
+
+.modal-event-subtitle {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(0.94rem, 4.05cqw, 1.06rem);
+  font-weight: 600;
+  color: var(--rose-vibrant);
+}
+
+.modal-event-desc {
+  font-family: var(--font-body);
+  font-size: clamp(0.92rem, 3.95cqw, 1.04rem);
+  line-height: 1.34;
+  color: var(--ink-olive);
+  background: rgba(251, 245, 230, 0.85);
+  border-radius: 8px;
+  padding: 2px 6px;
+}
+
+.modal-meta-box {
+  width: 100%;
+  background: rgba(251, 245, 230, 0.92);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(179, 140, 54, 0.45);
+  border-radius: 12px;
+  padding: clamp(8px, 2.5cqw, 11px);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.modal-meta-val {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.94rem, 4.05cqw, 1.06rem);
+  color: var(--ink-deep);
+  line-height: 1.25;
+}
+
+.modal-meta-val--italic {
+  font-weight: 500;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.modal-nav-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 5px;
+}
+
+.modal-step-btn {
+  background: rgba(251, 245, 230, 0.94);
+  border: 1px solid rgba(49, 65, 31, 0.36);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-family: var(--font-display);
+  font-size: clamp(0.86rem, 3.75cqw, 0.96rem);
+  font-weight: 700;
+  color: var(--ink-deep);
+  cursor: pointer;
+}
+
+.modal-map-pill {
+  font-family: var(--font-display);
+  font-size: clamp(0.86rem, 3.75cqw, 0.96rem);
+  font-weight: 700;
+  color: var(--rose-vibrant);
+  text-decoration: none;
+  background: rgba(251, 245, 230, 0.9);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Lightbox Photo Fullscreen */
+.fullscreen-card--photo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(64px, 19cqw, 82px) clamp(20px, 6cqw, 28px) clamp(86px, 25cqw, 106px);
+}
+
+.lightbox-stage {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  width: 100%;
+  border-radius: 86px 86px 12px 12px;
+  overflow: hidden;
+  border: 1.2px solid var(--gold-border);
+  background: var(--paper-warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lightbox-caption-bar {
+  position: relative;
+  z-index: 3;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(251, 245, 230, 0.92);
+  backdrop-filter: blur(4px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lightbox-caption {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1rem, 4.35cqw, 1.15rem);
+  color: var(--ink-deep);
+}
+
+.lightbox-subcaption {
+  font-style: italic;
+  font-size: clamp(0.9rem, 3.9cqw, 1rem);
+  color: var(--ink-muted);
+}
+
+.lightbox-counter {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--gold-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .invitation-card,
+  .anim-item,
+  .shloka-word,
+  .scroll-parchment,
+  .scroll-seal-btn,
+  .monogram-medallion {
+    transition: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

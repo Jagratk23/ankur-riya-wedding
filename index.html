@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbf5e6" />
+  <title>Ankur &amp; Riya — Wedding Invitation | 11th Dec 2026</title>
+  <meta
+    name="description"
+    content="Wedding Invitation of Ankur & Riya — 11th Dec 2026, Friday at Lal Haveli, Near I.T.O. Office, Patan Road, Jabalpur (M.P.)."
+  />
+  <!-- WhatsApp & Social Link Preview Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jagratk23.github.io/ankur-riya-wedding/" />
+  <meta property="og:title" content="Ankur &amp; Riya — Wedding Invitation | 11th Dec 2026" />
+  <meta
+    property="og:description"
+    content="With joyful hearts, we invite you to celebrate the wedding of Ankur &amp; Riya on Friday, 11th Dec 2026 at Lal Haveli, Jabalpur (M.P.). | शुभ विवाह निमंत्रण — अंकुर एवं रिया"
+  />
+  <meta property="og:image" content="https://jagratk23.github.io/ankur-riya-wedding/images/art/card-stationery-bg.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Noto Serif Devanagari & Tiro Devanagari Sanskrit for Hindi & Shloka -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body>
+  <!-- Prominent Top-Right Language Switcher (English / हिन्दी) -->
+  <div class="lang-switcher" id="lang-switcher" role="group" aria-label="Language Selection / भाषा चुनें">
+    <button type="button" class="lang-switcher__btn is-active" data-lang="en" aria-pressed="true">
+      English
+    </button>
+    <button type="button" class="lang-switcher__btn" data-lang="hi" aria-pressed="false">
+      हिन्दी
+    </button>
+  </div>
+
+  <!-- Falling Rose & Lotus Petals Canvas Overlay (triggered instantly when scroll is tapped) -->
+  <canvas id="petals-canvas" class="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Hidden SVG Sprite Library: Indian Print Card Filigree, Ganesha & Event Art -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <!-- Foil Gold Linear Gradient -->
+      <linearGradient id="gold-foil" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#9b7424" />
+        <stop offset="35%" stop-color="#d4b15f" />
+        <stop offset="68%" stop-color="#b38a34" />
+        <stop offset="100%" stop-color="#dfc075" />
+      </linearGradient>
+
+      <!-- Intricate Corner Flourish (Top-Left orientation; mirrored via CSS for other 3 corners) -->
+      <symbol id="corner-flourish" viewBox="0 0 84 84">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 76 V14 C4 8.5 8.5 4 14 4 H76" stroke="url(#gold-foil)" stroke-width="1.5" />
+          <path d="M10 64 V18 C10 13.5 13.5 10 18 10 H64" stroke="#3d4c29" stroke-opacity="0.48" stroke-width="0.9" />
+          <path d="M4 28 C14 28 20 22 22 14 C24 22 30 24 36 18 C30 12 22 14 14 4" stroke="url(#gold-foil)" stroke-width="1.25" />
+          <path d="M28 4 C28 14 22 20 14 22" stroke="url(#gold-foil)" stroke-width="1.2" />
+          <path d="M16 16 C24 18 28 24 26 31 C20 33 15 27 16 16 Z" stroke="#3d4c29" stroke-opacity="0.55" stroke-width="0.9" fill="#c59f48" fill-opacity="0.12" />
+          <circle cx="11" cy="11" r="2.2" fill="#b89038" />
+          <circle cx="33" cy="10" r="1.3" fill="#b89038" />
+          <circle cx="10" cy="33" r="1.3" fill="#b89038" />
+          <path d="M42 7 C46 7 49 10 46 13 C43 15 40 12 42 9" stroke="url(#gold-foil)" stroke-width="1" />
+          <path d="M7 42 C7 46 10 49 13 46 C15 43 12 40 9 42" stroke="url(#gold-foil)" stroke-width="1" />
+        </g>
+      </symbol>
+
+      <!-- Horizontal Rose & Lotus Filigree Divider -->
+      <symbol id="divider-lotus" viewBox="0 0 260 28">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="14" x2="94" y2="14" stroke="url(#gold-foil)" stroke-width="1.15" />
+          <line x1="166" y1="14" x2="248" y2="14" stroke="url(#gold-foil)" stroke-width="1.15" />
+          <!-- Small Olive Leaves -->
+          <path d="M101 14 C105 9 111 9 115 14 C111 19 105 19 101 14 Z" fill="#5b753e" fill-opacity="0.78" stroke="#3d4c29" stroke-width="0.7" />
+          <path d="M159 14 C155 9 149 9 145 14 C149 19 155 19 159 14 Z" fill="#5b753e" fill-opacity="0.78" stroke="#3d4c29" stroke-width="0.7" />
+          <!-- Blush Side Rosebuds -->
+          <circle cx="96" cy="14" r="2.6" fill="#d97583" />
+          <circle cx="164" cy="14" r="2.6" fill="#d97583" />
+          <!-- Center Blooming Crimson & Blush Rose Lotus -->
+          <path d="M130 3 C135 8 136 15 130 21 C124 15 125 8 130 3 Z" stroke="#9e2a35" stroke-width="1" fill="#c93b48" fill-opacity="0.88" />
+          <path d="M130 21 C137 19 143 13 142 6 C136 7 132 12 130 21 Z" stroke="#b85b68" stroke-width="0.95" fill="#eb9aa4" fill-opacity="0.85" />
+          <path d="M130 21 C123 19 117 13 118 6 C124 7 128 12 130 21 Z" stroke="#b85b68" stroke-width="0.95" fill="#eb9aa4" fill-opacity="0.85" />
+          <path d="M130 21 C138 21 146 18 149 13 C143 12 136 15 130 21 Z" stroke="#3d4c29" stroke-width="0.85" fill="#6b854a" fill-opacity="0.7" />
+          <path d="M130 21 C122 21 114 18 111 13 C117 12 124 15 130 21 Z" stroke="#3d4c29" stroke-width="0.85" fill="#6b854a" fill-opacity="0.7" />
+          <circle cx="130" cy="13" r="1.8" fill="#f3d27a" />
+          <path d="M124 24 Q130 27 136 24" stroke="url(#gold-foil)" stroke-width="1.1" />
+        </g>
+      </symbol>
+
+      <!-- Scalloped Jharokha Crown Arch -->
+      <symbol id="jharokha-crest" viewBox="0 0 220 48">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M14 44 C26 44 34 36 44 34 C54 32 60 22 72 20 C84 18 96 8 110 4 C124 8 136 18 148 20 C160 22 166 32 176 34 C186 36 194 44 206 44"
+            stroke="url(#gold-foil)"
+            stroke-width="1.45"
+          />
+          <path
+            d="M32 44 C46 42 56 34 68 30 C82 26 96 15 110 10 C124 15 138 26 152 30 C164 34 174 42 188 44"
+            stroke="#3d4c29"
+            stroke-opacity="0.42"
+            stroke-width="0.9"
+          />
+          <circle cx="110" cy="24" r="4" stroke="url(#gold-foil)" stroke-width="1.15" fill="#c59f48" fill-opacity="0.22" />
+          <circle cx="88" cy="30" r="1.8" fill="#b89038" />
+          <circle cx="132" cy="30" r="1.8" fill="#b89038" />
+        </g>
+      </symbol>
+
+      <!-- Sacred Diya & Lotus Crest (Section 3 Blessings) -->
+      <symbol id="sacred-diya" viewBox="0 0 120 84">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="60" cy="36" r="28" stroke="url(#gold-foil)" stroke-width="1" stroke-dasharray="2.5 3" />
+          <!-- Jyot Flame -->
+          <path d="M60 14 C66 24 67 34 60 40 C53 34 54 24 60 14 Z" stroke="url(#gold-foil)" stroke-width="1.4" fill="#d4a949" fill-opacity="0.28" />
+          <path d="M60 23 C63 28 63 33 60 36 C57 33 57 28 60 23 Z" fill="#b89038" fill-opacity="0.55" />
+          <!-- Brass Diya Bowl -->
+          <path d="M36 44 Q60 50 84 44 C80 57 71 63 60 63 C49 63 40 57 36 44 Z" stroke="#354422" stroke-width="1.45" fill="#c59f48" fill-opacity="0.16" />
+          <path d="M48 68 H72" stroke="url(#gold-foil)" stroke-width="1.35" />
+          <path d="M28 74 H92" stroke="url(#gold-foil)" stroke-width="1" />
+        </g>
+      </symbol>
+
+      <!-- Sacred Shri Ganesha Emblem -->
+      <symbol id="ganesha-emblem" viewBox="0 0 180 190">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="90" cy="94" r="74" stroke="url(#gold-foil)" stroke-width="1.1" stroke-dasharray="3 3" />
+          <path
+            d="M28 142 C16 116 18 76 36 50 C52 28 72 16 90 10 C108 16 128 28 144 50 C162 76 164 116 152 142"
+            stroke="url(#gold-foil)"
+            stroke-width="1.6"
+          />
+          <circle cx="90" cy="10" r="3" fill="#b89038" />
+          <!-- Mukut / Crown -->
+          <path d="M72 58 L77 38 L90 26 L103 38 L108 58 Z" stroke="url(#gold-foil)" stroke-width="1.5" fill="#c59f48" fill-opacity="0.15" />
+          <path d="M81 48 L90 35 L99 48" stroke="#354422" stroke-width="1.15" />
+          <path d="M68 60 H112" stroke="url(#gold-foil)" stroke-width="1.7" />
+          <!-- Sacred Tilak -->
+          <path d="M85 68 Q90 72 95 68" stroke="#b89038" stroke-width="1.2" />
+          <circle cx="90" cy="65" r="1.6" fill="#b89038" />
+          <!-- Ears -->
+          <path d="M69 64 C46 60 40 82 52 98 C60 107 69 102 72 94" stroke="#354422" stroke-width="1.5" fill="#c59f48" fill-opacity="0.08" />
+          <path d="M111 64 C134 60 140 82 128 98 C120 107 111 102 108 94" stroke="#354422" stroke-width="1.5" fill="#c59f48" fill-opacity="0.08" />
+          <!-- Gentle Eyes -->
+          <path d="M76 76 Q81 73 84 77" stroke="#354422" stroke-width="1.3" />
+          <path d="M96 77 Q99 73 104 76" stroke="#354422" stroke-width="1.3" />
+          <!-- Auspicious Curved Trunk -->
+          <path
+            d="M83 80 C82 96 81 112 90 121 C99 129 112 124 111 113 C110 106 103 106 102 111"
+            stroke="#354422"
+            stroke-width="1.85"
+          />
+          <!-- Tusks -->
+          <path d="M79 94 L72 101" stroke="url(#gold-foil)" stroke-width="1.5" />
+          <path d="M101 94 L106 98" stroke="url(#gold-foil)" stroke-width="1.5" />
+          <!-- Blessing Hand & Modak -->
+          <path d="M62 114 C56 124 60 138 74 140" stroke="#354422" stroke-width="1.35" />
+          <path d="M118 114 C124 124 120 138 106 140" stroke="#354422" stroke-width="1.35" />
+          <circle cx="116" cy="122" r="4.5" stroke="url(#gold-foil)" stroke-width="1.2" fill="#c59f48" fill-opacity="0.24" />
+          <!-- Lotus Pedestal -->
+          <path d="M90 146 C96 153 97 162 90 169 C83 162 84 153 90 146 Z" stroke="url(#gold-foil)" stroke-width="1.4" fill="#c59f48" fill-opacity="0.2" />
+          <path d="M90 169 C100 166 111 159 112 149 C103 150 95 156 90 169 Z" stroke="url(#gold-foil)" stroke-width="1.3" />
+          <path d="M90 169 C80 166 69 159 68 149 C77 150 85 156 90 169 Z" stroke="url(#gold-foil)" stroke-width="1.3" />
+          <path d="M90 169 C106 169 122 165 128 156 C117 155 104 160 90 169 Z" stroke="#354422" stroke-opacity="0.65" stroke-width="1.1" />
+          <path d="M90 169 C74 169 58 165 52 156 C63 155 76 160 90 169 Z" stroke="#354422" stroke-opacity="0.65" stroke-width="1.1" />
+          <path d="M44 176 H136" stroke="url(#gold-foil)" stroke-width="1.1" />
+        </g>
+      </symbol>
+
+      <!-- Celebration 1: Mata Ki Chauki (Sacred Temple Arch, Kalash & Akhand Jyot) -->
+      <symbol id="illus-chauki" viewBox="0 0 160 110">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Temple Arch -->
+          <path d="M26 94 V50 C26 28 52 14 80 8 C108 14 134 28 134 50 V94" stroke="url(#gold-foil)" stroke-width="1.35" />
+          <!-- Hanging Temple Bells -->
+          <line x1="48" y1="24" x2="48" y2="42" stroke="url(#gold-foil)" stroke-width="1.1" />
+          <path d="M43 48 C43 43 53 43 53 48 Z" stroke="#354422" stroke-width="1.2" fill="#c59f48" fill-opacity="0.22" />
+          <line x1="112" y1="24" x2="112" y2="42" stroke="url(#gold-foil)" stroke-width="1.1" />
+          <path d="M107 48 C107 43 117 43 117 48 Z" stroke="#354422" stroke-width="1.2" fill="#c59f48" fill-opacity="0.22" />
+          <!-- Sacred Akhand Jyot Flame & Stand -->
+          <path d="M80 30 C86 40 87 49 80 56 C73 49 74 40 80 30 Z" stroke="#9A3B26" stroke-width="1.35" fill="#dfae4b" fill-opacity="0.34" />
+          <path d="M60 60 Q80 66 100 60 C96 72 89 77 80 77 C71 77 64 72 60 60 Z" stroke="#354422" stroke-width="1.45" fill="#9A3B26" fill-opacity="0.12" />
+          <line x1="80" y1="77" x2="80" y2="88" stroke="#354422" stroke-width="1.5" />
+          <path d="M66 88 H94" stroke="url(#gold-foil)" stroke-width="1.5" />
+          <path d="M22 94 H138" stroke="url(#gold-foil)" stroke-width="1.15" />
+        </g>
+      </symbol>
+
+      <!-- Celebration 2: Sangeet (Royal Chandelier, Musical Notes & Starlight) -->
+      <symbol id="illus-sangeet" viewBox="0 0 160 110">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="80" y1="8" x2="80" y2="28" stroke="url(#gold-foil)" stroke-width="1.4" />
+          <path d="M56 44 Q80 24 104 44 Z" stroke="url(#gold-foil)" stroke-width="1.4" fill="#C8A962" fill-opacity="0.2" />
+          <path d="M44 62 Q80 42 116 62 Z" stroke="#354422" stroke-width="1.4" fill="#2F4839" fill-opacity="0.1" />
+          <circle cx="50" cy="70" r="2.2" fill="#b89038" />
+          <circle cx="65" cy="75" r="2.2" fill="#b89038" />
+          <circle cx="80" cy="78" r="2.8" fill="#354422" />
+          <circle cx="95" cy="75" r="2.2" fill="#b89038" />
+          <circle cx="110" cy="70" r="2.2" fill="#b89038" />
+          <path d="M34 30 C29 34 29 42 35 46 C31 45 26 40 28 34 C29 31 31 30 34 30 Z" stroke="url(#gold-foil)" stroke-width="1.2" fill="#c59f48" fill-opacity="0.25" />
+          <path d="M126 30 L128 36 L134 38 L128 40 L126 46 L124 40 L118 38 L124 36 Z" stroke="url(#gold-foil)" stroke-width="1.15" />
+          <path d="M28 94 H132" stroke="url(#gold-foil)" stroke-width="1.15" />
+        </g>
+      </symbol>
+
+      <!-- Celebration 3: Haldi (Brass Urli & Marigold Blossoms) -->
+      <symbol id="illus-haldi" viewBox="0 0 160 110">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M80 12 V22 M54 20 L60 28 M106 20 L100 28 M38 38 L47 42 M122 38 L113 42" stroke="url(#gold-foil)" stroke-width="1.35" />
+          <circle cx="80" cy="45" r="12" stroke="#C98A1C" stroke-width="1.35" fill="#E3A82B" fill-opacity="0.26" />
+          <circle cx="60" cy="53" r="8.5" stroke="url(#gold-foil)" stroke-width="1.2" fill="#E3A82B" fill-opacity="0.2" />
+          <circle cx="100" cy="53" r="8.5" stroke="url(#gold-foil)" stroke-width="1.2" fill="#E3A82B" fill-opacity="0.2" />
+          <path d="M44 62 H116 C112 80 98 88 80 88 C62 88 48 80 44 62 Z" stroke="#354422" stroke-width="1.5" fill="#E3A82B" fill-opacity="0.15" />
+          <path d="M38 62 C34 62 34 68 40 69" stroke="url(#gold-foil)" stroke-width="1.3" />
+          <path d="M122 62 C126 62 126 68 120 69" stroke="url(#gold-foil)" stroke-width="1.3" />
+          <path d="M66 92 H94" stroke="#354422" stroke-width="1.4" />
+          <path d="M28 96 H132" stroke="url(#gold-foil)" stroke-width="1.15" />
+        </g>
+      </symbol>
+
+      <!-- Celebration 4: Barat & Reception (Royal Haveli Mandap, Toran & Varmala) -->
+      <symbol id="illus-barat" viewBox="0 0 160 110">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M38 42 C54 24 68 16 80 10 C92 16 106 24 122 42 Z" stroke="url(#gold-foil)" stroke-width="1.5" fill="#7E2626" fill-opacity="0.12" />
+          <line x1="80" y1="5" x2="80" y2="10" stroke="url(#gold-foil)" stroke-width="1.4" />
+          <line x1="46" y1="42" x2="46" y2="92" stroke="#354422" stroke-width="1.5" />
+          <line x1="114" y1="42" x2="114" y2="92" stroke="#354422" stroke-width="1.5" />
+          <path d="M46 46 Q63 56 80 46 Q97 56 114 46" stroke="#7E2626" stroke-width="1.25" />
+          <!-- Intertwined Varmala Garlands -->
+          <circle cx="73" cy="68" r="11" stroke="url(#gold-foil)" stroke-width="1.4" fill="#c59f48" fill-opacity="0.14" />
+          <circle cx="87" cy="68" r="11" stroke="#7E2626" stroke-width="1.3" fill="#7E2626" fill-opacity="0.08" />
+          <path d="M28 94 H132" stroke="url(#gold-foil)" stroke-width="1.15" />
+        </g>
+      </symbol>
+
+      <!-- Section 8: Heritage Lal Haveli Architectural Illustration -->
+      <symbol id="haveli-venue" viewBox="0 0 280 140">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M42 122 C42 64 85 20 140 14 C195 20 238 64 238 122" stroke="url(#gold-foil)" stroke-width="1" stroke-dasharray="3 3" />
+          <!-- Central Dome & Finial -->
+          <line x1="140" y1="12" x2="140" y2="22" stroke="url(#gold-foil)" stroke-width="1.5" />
+          <path d="M110 52 C112 33 125 24 140 22 C155 24 168 33 170 52 Z" stroke="#354422" stroke-width="1.45" fill="#c59f48" fill-opacity="0.15" />
+          <!-- Side Chhatri Pavilions -->
+          <path d="M66 68 C68 55 76 49 85 47 C94 49 102 55 104 68 Z" stroke="url(#gold-foil)" stroke-width="1.35" fill="#c59f48" fill-opacity="0.11" />
+          <path d="M176 68 C178 55 186 49 195 47 C204 49 212 55 214 68 Z" stroke="url(#gold-foil)" stroke-width="1.35" fill="#c59f48" fill-opacity="0.11" />
+          <!-- Haveli Facade -->
+          <rect x="56" y="68" width="168" height="54" stroke="#354422" stroke-width="1.45" />
+          <rect x="104" y="52" width="72" height="70" stroke="#354422" stroke-width="1.45" fill="#fbf5e6" />
+          <!-- Arched Gateways -->
+          <path d="M123 122 V90 C123 81 130 74 140 71 C150 74 157 81 157 90 V122" stroke="url(#gold-foil)" stroke-width="1.55" fill="#c59f48" fill-opacity="0.14" />
+          <path d="M73 122 V97 C73 90 78 86 85 84 C92 86 97 90 97 97 V122" stroke="#354422" stroke-width="1.25" />
+          <path d="M183 122 V97 C183 90 188 86 195 84 C202 86 207 90 207 97 V122" stroke="#354422" stroke-width="1.25" />
+          <!-- Courtyard Forecourt Lines -->
+          <line x1="24" y1="122" x2="256" y2="122" stroke="url(#gold-foil)" stroke-width="1.5" />
+          <line x1="64" y1="128" x2="216" y2="128" stroke="#354422" stroke-opacity="0.36" stroke-width="0.9" />
+          <line x1="98" y1="133" x2="182" y2="133" stroke="url(#gold-foil)" stroke-opacity="0.65" stroke-width="0.9" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Main Tall Scrollable Page of 9:16 Printed Cards -->
+  <main class="invitation-deck" id="invitation-deck">
+
+    <!-- ===================================================================
+         1. SHRI GANESH CARD (Word-by-word Shloka Fade-in)
+    ==================================================================== -->
+    <section class="card-stage" id="section-ganesh" aria-label="Shri Ganesh Invocation">
+      <article class="invitation-card" data-card="1">
+
+        <div class="card-inner card-inner--centered">
+          <div class="ganesh-art-wrap anim-item">
+            <img
+              src="images/art/ganesh.png"
+              alt="Shri Ganesh Ji"
+              class="ganesh-watercolor"
+            />
+          </div>
+
+          <h1 class="sanskrit-mantra anim-item" id="ganesh-mantra">
+            ॐ श्री गणेशाय नमः
+          </h1>
+
+          <svg class="lotus-divider anim-item" aria-hidden="true">
+            <use href="#divider-lotus" />
+          </svg>
+
+          <!-- Shloka words fade in one-by-one when card enters view -->
+          <div class="shloka-block" id="shloka-container" aria-label="Sanskrit Ganesh Shloka">
+            <p class="shloka-line">
+              <span class="shloka-word">वक्रतुण्ड</span>
+              <span class="shloka-word">महाकाय</span>
+              <span class="shloka-word">सूर्यकोटि</span>
+              <span class="shloka-word">समप्रभ</span>
+              <span class="shloka-word">।</span>
+            </p>
+            <p class="shloka-line">
+              <span class="shloka-word">निर्विघ्नं</span>
+              <span class="shloka-word">कुरु</span>
+              <span class="shloka-word">मे</span>
+              <span class="shloka-word">देव</span>
+              <span class="shloka-word">सर्वकार्येषु</span>
+              <span class="shloka-word">सर्वदा</span>
+              <span class="shloka-word">॥</span>
+            </p>
+          </div>
+
+          <p class="shloka-translation anim-item" id="shloka-translation">
+            O Lord Ganesha, of curved trunk and radiant grace like a million suns, bless this sacred union and remove all obstacles forevermore.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================
+         2. ROLLED PAPER SCROLL WITH MONOGRAM [A R]
+    ==================================================================== -->
+    <section class="card-stage" id="section-scroll" aria-label="Unroll Wedding Invitation Scroll">
+      <article class="invitation-card" data-card="2">
+
+        <div class="card-inner card-inner--scroll-stage">
+          <!-- Interactive Rolled / Unrolled Royal Parchment Scroll -->
+          <div class="royal-scroll anim-item" id="royal-scroll" data-unrolled="false">
+            <!-- Top Turned Scroll Spindle -->
+            <div class="scroll-roller scroll-roller--top" aria-hidden="true">
+              <span class="roller-finial roller-finial--left"></span>
+              <span class="roller-rod">
+                <span class="roller-cap roller-cap--left"></span>
+                <span class="roller-grain"></span>
+                <span class="roller-cap roller-cap--right"></span>
+              </span>
+              <span class="roller-finial roller-finial--right"></span>
+            </div>
+
+            <!-- Central Parchment Body -->
+            <div class="scroll-body-wrapper">
+              <!-- Silk Band & Embossed Gold Monogram Seal [A R] -->
+              <button
+                type="button"
+                class="scroll-seal-btn"
+                id="scroll-trigger"
+                aria-expanded="false"
+                aria-controls="scroll-parchment-content"
+              >
+                <span class="silk-ribbon" aria-hidden="true"></span>
+                <span class="rolled-paper-Cylinder" aria-hidden="true"></span>
+                <span class="monogram-medallion">
+                  <span class="monogram-medallion__ring">
+                    <span class="monogram-letters" id="scroll-monogram">
+                      <svg class="intertwined-monogram intertwined-monogram--seal" viewBox="0 0 92 73" aria-label="A R">
+                        <text x="6" y="54" font-family="'Times New Roman', Times, Georgia, serif" font-size="64" font-weight="400" fill="#2e3c1f">A</text>
+                        <text x="41" y="63" font-family="'Times New Roman', Times, Georgia, serif" font-size="64" font-weight="400" fill="#2e3c1f">R</text>
+                      </svg>
+                    </span>
+                  </span>
+                </span>
+              </button>
+
+              <!-- Revealed Invitation Details inside the Scroll -->
+              <div class="scroll-parchment" id="scroll-parchment-content">
+                <div class="scroll-parchment__inner">
+                  <div class="scroll-parchment__content">
+                    <div class="scroll-crest-monogram" id="unrolled-monogram" aria-label="A R">
+                      <svg class="intertwined-monogram intertwined-monogram--crest" viewBox="0 0 92 73" aria-hidden="true">
+                        <text x="6" y="54" font-family="'Times New Roman', Times, Georgia, serif" font-size="64" font-weight="400" fill="#2e3c1f">A</text>
+                        <text x="41" y="63" font-family="'Times New Roman', Times, Georgia, serif" font-size="64" font-weight="400" fill="#2e3c1f">R</text>
+                      </svg>
+                    </div>
+                    <p class="scroll-eyebrow" id="scroll-eyebrow-text">Wedding Invitation</p>
+
+                    <svg class="lotus-divider lotus-divider--compact" aria-hidden="true">
+                      <use href="#divider-lotus" />
+                    </svg>
+
+                    <h2 class="couple-display">
+                      <span class="couple-name" id="scroll-groom">ANKUR</span>
+                      <span class="couple-conjunction" id="scroll-conjunction">&amp;</span>
+                      <span class="couple-name" id="scroll-bride">RIYA</span>
+                    </h2>
+
+                    <div class="scroll-details">
+                      <div class="scroll-detail-group">
+                        <span class="detail-label" id="scroll-date-label">Auspicious Date</span>
+                        <button
+                          type="button"
+                          class="date-calendar-btn"
+                          id="scroll-date-btn"
+                          aria-expanded="false"
+                          aria-controls="scroll-gcal-wrap"
+                        >
+                          <svg viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                            <rect x="2.5" y="3.5" width="13" height="12" rx="2" />
+                            <line x1="2.5" y1="7" x2="15.5" y2="7" />
+                            <line x1="6" y1="2" x2="6" y2="4.8" />
+                            <line x1="12" y1="2" x2="12" y2="4.8" />
+                          </svg>
+                          <span id="scroll-date">11th DEC 2026, FRIDAY</span>
+                        </button>
+                        <div class="gcal-reveal" id="scroll-gcal-wrap" data-open="false">
+                          <div class="gcal-reveal__inner">
+                            <a
+                              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+of+Ankur+%26+Riya&dates=20261211T190000/20261211T233000&ctz=Asia/Kolkata&location=Lal+Haveli,+Near+I.T.O.+Office,+Patan+Road,+Jabalpur+(M.P.)"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="gcal-action-btn"
+                              id="scroll-gcal-link"
+                            >
+                              <svg viewBox="0 0 18 18" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M9 4.5V13.5M4.5 9H13.5" stroke-linecap="round" />
+                              </svg>
+                              <span id="scroll-gcal-text">Add to Google Calendar</span>
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+
+                      <span class="gold-diamond" aria-hidden="true">◆</span>
+
+                      <div class="scroll-detail-group">
+                        <span class="detail-label" id="scroll-venue-label">Venue</span>
+                        <p class="detail-value detail-value--venue" id="scroll-venue">
+                          LAL HAVELI NEAR I.T.O. OFFICE PATAN ROAD, JABALPUR (M.P.)
+                        </p>
+                      </div>
+                    </div>
+
+                    <button type="button" class="scroll-reroll-link" id="scroll-reroll-btn">
+                      Roll scroll closed
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Turned Scroll Spindle -->
+            <div class="scroll-roller scroll-roller--bottom" aria-hidden="true">
+              <span class="roller-finial roller-finial--left"></span>
+              <span class="roller-rod">
+                <span class="roller-cap roller-cap--left"></span>
+                <span class="roller-grain"></span>
+                <span class="roller-cap roller-cap--right"></span>
+              </span>
+              <span class="roller-finial roller-finial--right"></span>
+            </div>
+          </div>
+
+          <p class="scroll-tap-prompt anim-item" id="scroll-prompt">
+            Tap the monogram seal to unroll the scroll
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================
+         3. "WITH THE BLESSINGS OF"
+    ==================================================================== -->
+    <section class="card-stage" id="section-blessings" aria-label="With the Blessings of Elders">
+      <article class="invitation-card" data-card="3">
+
+        <div class="card-inner card-inner--centered">
+          <img
+            src="images/art/diya.png"
+            alt="Sacred Brass Diya"
+            class="sacred-diya-art anim-item"
+          />
+
+          <h2 class="section-heading anim-item" id="blessings-heading">
+            With the Blessings of
+          </h2>
+
+          <svg class="lotus-divider anim-item" aria-hidden="true">
+            <use href="#divider-lotus" />
+          </svg>
+
+          <div class="blessings-elders anim-item" id="blessings-list">
+            <p class="elder-name">LT. SHRI RAMNARAYAN KESHARWANI</p>
+            <span class="elder-ornament" aria-hidden="true">✦</span>
+            <p class="elder-name">LT. SMT. VIDHYARANI KESHARWANI</p>
+          </div>
+
+          <svg class="lotus-divider lotus-divider--compact anim-item" aria-hidden="true">
+            <use href="#divider-lotus" />
+          </svg>
+
+          <p class="blessings-closing anim-item" id="blessings-closing">
+            Whose eternal love, values, and divine blessings guide every step of our journey.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================
+         4. THE FAMILIES: [PARENTS] REQUEST YOUR PRESENCE...
+    ==================================================================== -->
+    <section class="card-stage" id="section-families" aria-label="The Families Invitation">
+      <article class="invitation-card" data-card="4">
+
+        <div class="card-inner card-inner--centered">
+          <p class="eyebrow-caps anim-item" id="families-eyebrow">The Families</p>
+
+          <div class="parents-block anim-item">
+            <p class="parent-names" id="families-groom-parents">
+              SHRI BOBBY KESHARWANI &amp; SMT. JYOTI KESHARWANI
+            </p>
+            <span class="parents-ampersand" id="families-together-text">together with</span>
+            <p class="parent-names" id="families-bride-parents">
+              SHRI SUDHIR &amp; SMT. SANGEETA
+            </p>
+          </div>
+
+          <p class="invitation-phrase anim-item" id="families-invite-line">
+            request your gracious presence at the wedding of
+          </p>
+
+          <svg class="lotus-divider lotus-divider--compact anim-item" aria-hidden="true">
+            <use href="#divider-lotus" />
+          </svg>
+
+          <h2 class="families-couple-names anim-item">
+            <span id="families-groom">ANKUR</span>
+            <span class="families-weds" id="families-conjunction">&amp;</span>
+            <span id="families-bride">RIYA</span>
+          </h2>
+
+          <p class="families-subnote anim-item" id="families-subnote">
+            to bless the couple as they unite in sacred matrimony.
+          </p>
+
+          <div class="families-date-group anim-item">
+            <button
+              type="button"
+              class="families-date-seal"
+              id="families-date-btn"
+              aria-expanded="false"
+              aria-controls="families-gcal-wrap"
+            >
+              <svg viewBox="0 0 18 18" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <rect x="2.5" y="3.5" width="13" height="12" rx="2" />
+                <line x1="2.5" y1="7" x2="15.5" y2="7" />
+                <line x1="6" y1="2" x2="6" y2="4.8" />
+                <line x1="12" y1="2" x2="12" y2="4.8" />
+              </svg>
+              <span id="families-short-date">11 · 12 · 2026</span>
+              <span class="seal-dot">•</span>
+              <span id="families-city">Jabalpur (M.P.)</span>
+            </button>
+            <div class="gcal-reveal" id="families-gcal-wrap" data-open="false">
+              <div class="gcal-reveal__inner">
+                <a
+                  href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+of+Ankur+%26+Riya&dates=20261211T190000/20261211T233000&ctz=Asia/Kolkata&location=Lal+Haveli,+Near+I.T.O.+Office,+Patan+Road,+Jabalpur+(M.P.)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="gcal-action-btn"
+                  id="families-gcal-link"
+                >
+                  <svg viewBox="0 0 18 18" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M9 4.5V13.5M4.5 9H13.5" stroke-linecap="round" />
+                  </svg>
+                  <span id="families-gcal-text">Add to Google Calendar</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================
+         5. "THE CELEBRATIONS" (Horizontal Swipe Row + Full-Screen Tap)
+    ==================================================================== -->
+    <section class="card-stage" id="section-celebrations" aria-label="The Celebrations">
+      <article class="invitation-card" data-card="5">
+
+        <div class="card-inner card-inner--carousel">
+          <header class="section-header anim-item">
+            <h2 class="section-heading" id="celebrations-heading">The Celebrations</h2>
+            <p class="section-subtitle" id="celebrations-subtitle">Swipe sideways · Tap any card for full screen</p>
+          </header>
+
+          <!-- Horizontal Swipe Track -->
+          <div
+            class="swipe-row swipe-row--events anim-item"
+            id="celebrations-track"
+            role="region"
+            aria-label="Wedding Celebrations Carousel"
+          >
+            <!-- Populated by js/app.js -->
+          </div>
+
+          <div class="carousel-controls anim-item">
+            <div class="carousel-dots" id="celebrations-dots" role="tablist" aria-label="Celebration slides"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================
+         6. "PRE-WEDDING SHOOT" (Horizontal Swipe Row of Photos)
+    ==================================================================== -->
+    <section class="card-stage" id="section-prewedding" aria-label="Pre-Wedding Shoot Gallery">
+      <article class="invitation-card" data-card="6">
+
+        <div class="card-inner card-inner--carousel">
+          <header class="section-header anim-item">
+            <h2 class="section-heading" id="prewedding-heading">Pre-Wedding Shoot</h2>
+            <p class="section-subtitle" id="prewedding-subtitle">Swipe across moments · Tap a frame to view full screen</p>
+          </header>
+
+          <!-- Horizontal Swipe Photo Row -->
+          <div
+            class="swipe-row swipe-row--photos anim-item"
+            id="prewedding-track"
+            role="region"
+            aria-label="Pre-Wedding Photos"
+          >
+            <!-- Photo frames populated by js/app.js -->
+          </div>
+
+          <div class="gallery-footer anim-item">
+            <div class="carousel-dots" id="prewedding-dots" role="tablist" aria-label="Photo slides"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================
+         7. SEND YOUR WISHES (FOR ANKUR AND RIYA)
+    ==================================================================== -->
+    <section class="card-stage" id="section-wishes" aria-label="Send Your Wishes for Ankur and Riya">
+      <article class="invitation-card" data-card="7">
+
+        <div class="card-inner card-inner--wishes">
+          <header class="wishes-header anim-item">
+            <p class="venue-eyebrow" id="wishes-eyebrow">FOR ANKUR AND RIYA</p>
+            <h2 class="wishes-heading" id="wishes-heading">SEND YOUR WISHES</h2>
+          </header>
+
+          <form class="wishes-form anim-item" id="wishes-form" novalidate>
+            <label class="wishes-field">
+              <span class="sr-only">Your name</span>
+              <input
+                type="text"
+                name="senderName"
+                id="wish-sender-name"
+                placeholder="Your name"
+                required
+                autocomplete="name"
+              />
+            </label>
+
+            <label class="wishes-field">
+              <span class="sr-only">Write a message for the couple</span>
+              <textarea
+                name="wishMessage"
+                id="wish-message"
+                rows="3"
+                placeholder="Write a message for the couple"
+                required
+              ></textarea>
+            </label>
+
+            <button type="submit" class="btn-wishes-send">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.5 2.5L9.2 10.8" />
+                <path d="M17.5 2.5L12.2 17.5L9.2 10.8L2.5 7.8L17.5 2.5Z" />
+              </svg>
+              <span id="wish-send-text">Send wishes</span>
+            </button>
+            <p class="wishes-feedback" id="wishes-feedback" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="wishes-list anim-item" id="wishes-list" aria-label="Guest Wishes">
+            <blockquote class="wish-card">
+              <p class="wish-card__quote">
+                “Wishing you both a lifetime of laughter, adventure and love. See you at the mandap!”
+              </p>
+              <cite class="wish-card__author">MEHAK</cite>
+            </blockquote>
+            <blockquote class="wish-card">
+              <p class="wish-card__quote">
+                “So happy for you two. Save us a spot on the dance floor at the Sangeet!”
+              </p>
+              <cite class="wish-card__author">VARUN</cite>
+            </blockquote>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================
+         8. VENUE CARD WITH "OPEN IN GOOGLE MAPS" BUTTON
+    ==================================================================== -->
+    <section class="card-stage" id="section-venue" aria-label="Wedding Venue and Directions">
+      <article class="invitation-card" data-card="8">
+
+        <div class="card-inner card-inner--centered card-inner--venue">
+          <p class="venue-eyebrow anim-item" id="venue-eyebrow-text">THE VENUE</p>
+
+          <!-- Optional uploaded venue photo (hidden unless configured) -->
+          <div class="venue-visual anim-item" id="venue-visual" hidden>
+            <img
+              id="venue-custom-img"
+              class="venue-photo"
+              alt="Lal Haveli, Jabalpur"
+              hidden
+            />
+          </div>
+
+          <h2 class="venue-title anim-item" id="venue-name">LAL HAVELI</h2>
+          <p class="venue-address anim-item" id="venue-address">
+            Near I.T.O. Office, Patan Road,
+          </p>
+          <p class="venue-city anim-item" id="venue-city">Jabalpur (M.P.)</p>
+
+          <p class="venue-note anim-item" id="venue-note">
+            All celebrations are held at Lal Haveli • 10th &amp; 11th Dec 2026
+          </p>
+
+          <div class="venue-actions anim-item">
+            <a
+              href="https://maps.app.goo.gl/zGbaeLN55SBpq4s59"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-royal"
+              id="venue-maps-btn"
+            >
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M10 17.5C10 17.5 15.5 12.4 15.5 8C15.5 4.96 13.04 2.5 10 2.5C6.96 2.5 4.5 4.96 4.5 8C4.5 12.4 10 17.5 10 17.5Z" />
+                <circle cx="10" cy="8" r="2.1" />
+              </svg>
+              <span id="venue-maps-text">Open in Google Maps</span>
+            </a>
+
+            <button type="button" class="text-action-btn" id="copy-address-btn">
+              Copy venue address
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FULL-SCREEN CELEBRATION MODAL (Opens when tapping any celebration card)
+  ====================================================================== -->
+  <div
+    class="fullscreen-modal"
+    id="celebration-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-event-title"
+    hidden
+  >
+    <div class="fullscreen-modal__backdrop" data-close-modal></div>
+    <article class="fullscreen-card">
+
+      <button
+        type="button"
+        class="modal-close-btn"
+        id="modal-close-btn"
+        aria-label="Close full-screen card"
+      >
+        ✕
+      </button>
+
+      <div class="fullscreen-card__body">
+        <div class="modal-art-stage" id="modal-event-art"></div>
+
+        <h2 class="modal-event-title" id="modal-event-title">Mata Ki Chauki</h2>
+        <p class="modal-event-subtitle" id="modal-event-subtitle"></p>
+
+        <svg class="lotus-divider lotus-divider--compact" aria-hidden="true">
+          <use href="#divider-lotus" />
+        </svg>
+
+        <p class="modal-event-desc" id="modal-event-desc"></p>
+
+        <div class="modal-meta-box">
+          <div class="modal-meta-row">
+            <span class="detail-label" id="modal-date-label">Date</span>
+            <p class="modal-meta-val" id="modal-event-date"></p>
+          </div>
+          <div class="modal-meta-row">
+            <span class="detail-label" id="modal-time-label">Time</span>
+            <p class="modal-meta-val" id="modal-event-time"></p>
+          </div>
+          <div class="modal-meta-row">
+            <span class="detail-label" id="modal-venue-label">Venue</span>
+            <p class="modal-meta-val" id="modal-event-venue"></p>
+          </div>
+        </div>
+
+        <div class="modal-nav-bar">
+          <button type="button" class="modal-step-btn" id="modal-prev-btn" aria-label="Previous celebration">
+            ← Previous
+          </button>
+          <a
+            href="https://maps.app.goo.gl/zGbaeLN55SBpq4s59"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="modal-map-pill"
+            id="modal-maps-link"
+          >
+            Directions ↗
+          </a>
+          <button type="button" class="modal-step-btn" id="modal-next-btn" aria-label="Next celebration">
+            Next →
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- =====================================================================
+       FULL-SCREEN PHOTO LIGHTBOX (Opens when tapping a pre-wedding photo)
+  ====================================================================== -->
+  <div
+    class="fullscreen-modal"
+    id="photo-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Pre-wedding photograph full screen"
+    hidden
+  >
+    <div class="fullscreen-modal__backdrop" data-close-photo></div>
+    <article class="fullscreen-card fullscreen-card--photo">
+      <button
+        type="button"
+        class="modal-close-btn"
+        id="photo-close-btn"
+        aria-label="Close photograph"
+      >
+        ✕
+      </button>
+      <div class="lightbox-stage" id="lightbox-stage"></div>
+      <div class="lightbox-caption-bar">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <p class="lightbox-subcaption" id="lightbox-subcaption"></p>
+        <div class="modal-nav-bar">
+          <button type="button" class="modal-step-btn" id="photo-prev-btn">← Prev</button>
+          <span class="lightbox-counter" id="lightbox-counter">1 / 5</span>
+          <button type="button" class="modal-step-btn" id="photo-next-btn">Next →</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script src="js/config.js?v=8"></script>
+  <script src="js/app.js?v=8"></script>
+</body>
+</html>
