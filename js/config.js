@@ -211,25 +211,18 @@ window.WEDDING_CONFIG = {
       subtitleHi: "अंकुर और रिया • पल II"
     },
     {
-      src: "images/prewedding/photo-3.jpg",
-      caption: "Two Hearts, One Journey",
-      captionHi: "दो दिल, एक सफ़र",
-      subtitle: "Ankur & Riya • Moment III",
-      subtitleHi: "अंकुर और रिया • पल III"
-    },
-    {
       src: "images/prewedding/photo-4.jpg",
       caption: "Promises Forevermore",
       captionHi: "सात जन्मों के वचन",
-      subtitle: "Ankur & Riya • Moment IV",
-      subtitleHi: "अंकुर और रिया • पल IV"
+      subtitle: "Ankur & Riya • Moment III",
+      subtitleHi: "अंकुर और रिया • पल III"
     },
     {
       src: "images/prewedding/photo-5.jpg",
       caption: "Countless Tomorrows",
       captionHi: "खुशियों भरा आने वाला कल",
-      subtitle: "Ankur & Riya • Moment V",
-      subtitleHi: "अंकुर और रिया • पल V"
+      subtitle: "Ankur & Riya • Moment IV",
+      subtitleHi: "अंकुर और रिया • पल IV"
     }
   ],
 
