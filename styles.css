@@ -121,8 +121,73 @@ body.modal-open {
 }
 
 /* ==========================================================================
-   TOP-RIGHT LANGUAGE SWITCHER INSIDE EVERY CARD (English | हिन्दी)
+   TOP-LEFT SOOTHING MUSIC TOGGLE & TOP-RIGHT LANGUAGE SWITCHER INSIDE CARDS
    ========================================================================== */
+
+.music-toggle-btn {
+  position: absolute;
+  top: clamp(11px, 3.2cqw, 14px);
+  left: clamp(11px, 3.2cqw, 14px);
+  z-index: 15;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.4px solid var(--gold-main);
+  background: rgba(251, 245, 230, 0.96);
+  color: var(--ink-deep);
+  box-shadow:
+    0 0 0 2.5px rgba(251, 245, 230, 0.9),
+    0 6px 16px rgba(36, 49, 22, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.22s var(--ease-regal),
+    box-shadow 0.35s ease;
+}
+
+.music-toggle-btn:hover,
+.music-toggle-btn:focus-visible {
+  transform: scale(1.05);
+}
+
+.music-toggle-btn .music-icon {
+  display: block;
+}
+
+.music-toggle-btn .music-icon--on {
+  display: none;
+}
+
+.music-toggle-btn.is-playing {
+  background: var(--ink-deep);
+  color: var(--paper-cream);
+  animation: musicSoftPulse 3.4s ease-in-out infinite;
+}
+
+.music-toggle-btn.is-playing .music-icon--on {
+  display: block;
+}
+
+.music-toggle-btn.is-playing .music-icon--off {
+  display: none;
+}
+
+@keyframes musicSoftPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 2.5px rgba(251, 245, 230, 0.9),
+      0 6px 16px rgba(36, 49, 22, 0.18);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3.5px rgba(214, 180, 98, 0.42),
+      0 8px 20px rgba(36, 49, 22, 0.24);
+  }
+}
 
 .lang-switcher {
   position: absolute;

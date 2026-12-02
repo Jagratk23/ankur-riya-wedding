@@ -1291,6 +1291,204 @@
   }
 
   /* --------------------------------------------------------------------------
+     9. SOOTHING BACKGROUND DEVOTIONAL AUDIO (WARM EQ + GENTLE FADE)
+     -------------------------------------------------------------------------- */
+  function buildMusicToggleIcons() {
+    return `
+      <svg class="music-icon music-icon--on" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9.5 4.5L5.8 7.5H3.2V12.5H5.8L9.5 15.5V4.5Z" />
+        <path class="sound-wave sound-wave--1" d="M12.6 7.4C13.6 8.4 13.6 11.6 12.6 12.6" />
+        <path class="sound-wave sound-wave--2" d="M15 5.3C16.9 7.3 16.9 12.7 15 14.7" />
+      </svg>
+      <svg class="music-icon music-icon--off" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9.5 4.5L5.8 7.5H3.2V12.5H5.8L9.5 15.5V4.5Z" />
+        <line x1="13" y1="7.5" x2="17" y2="12.5" />
+        <line x1="17" y1="7.5" x2="13" y2="12.5" />
+      </svg>
+    `;
+  }
+
+  function setupBackgroundMusic() {
+    const audio = document.getElementById("bg-music");
+    if (!audio) return;
+
+    // Mount synchronized top-left music toggle inside every .invitation-card
+    document.querySelectorAll(".invitation-card").forEach((card) => {
+      if (!card.querySelector(".music-toggle-btn")) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "music-toggle-btn";
+        btn.setAttribute("aria-label", "Toggle background music");
+        btn.setAttribute("aria-pressed", "false");
+        btn.innerHTML = buildMusicToggleIcons();
+        card.insertBefore(btn, card.firstChild);
+      }
+    });
+
+    // Sweet, soothing background volume (neither loud nor faint)
+    const SOOTHING_VOLUME = 0.34;
+    let userMuted = false;
+    let fadeRaf = null;
+    let audioCtx = null;
+    let webAudioWired = false;
+
+    audio.volume = 0.02;
+
+    function ensureWarmAudioGraph() {
+      if (webAudioWired || window.location.protocol === "file:") return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      try {
+        audioCtx = new AudioCtx();
+        const source = audioCtx.createMediaElementSource(audio);
+
+        // Subtle warm body (+1.5 dB below 280 Hz) & silky treble softening (-3.5 dB above 3.8 kHz)
+        const warmLow = audioCtx.createBiquadFilter();
+        warmLow.type = "lowshelf";
+        warmLow.frequency.value = 280;
+        warmLow.gain.value = 1.5;
+
+        const softHigh = audioCtx.createBiquadFilter();
+        softHigh.type = "highshelf";
+        softHigh.frequency.value = 3800;
+        softHigh.gain.value = -3.5;
+
+        source.connect(warmLow);
+        warmLow.connect(softHigh);
+        softHigh.connect(audioCtx.destination);
+        webAudioWired = true;
+      } catch (_) {
+        webAudioWired = true;
+      }
+    }
+
+    function syncMusicButtons(playing) {
+      document.querySelectorAll(".music-toggle-btn").forEach((btn) => {
+        btn.classList.toggle("is-playing", playing);
+        btn.setAttribute("aria-pressed", playing ? "true" : "false");
+        btn.setAttribute(
+          "aria-label",
+          playing ? "Mute background music" : "Play background music"
+        );
+      });
+    }
+
+    function rampVolume(targetVol, durationMs, onDone) {
+      if (fadeRaf) {
+        cancelAnimationFrame(fadeRaf);
+        fadeRaf = null;
+      }
+      const startVol = audio.volume;
+      const startTime = performance.now();
+
+      function step(now) {
+        const tNorm = Math.min(1, (now - startTime) / Math.max(1, durationMs));
+        // Smooth cosine ease
+        const eased = 0.5 * (1 - Math.cos(Math.PI * tNorm));
+        audio.volume = Math.max(
+          0,
+          Math.min(1, startVol + (targetVol - startVol) * eased)
+        );
+        if (tNorm < 1) {
+          fadeRaf = requestAnimationFrame(step);
+        } else {
+          fadeRaf = null;
+          if (onDone) onDone();
+        }
+      }
+      fadeRaf = requestAnimationFrame(step);
+    }
+
+    function startSoothingPlayback() {
+      if (userMuted) return;
+      ensureWarmAudioGraph();
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      if (!audio.paused) {
+        syncMusicButtons(true);
+        return;
+      }
+      audio.volume = 0.02;
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            syncMusicButtons(true);
+            rampVolume(SOOTHING_VOLUME, 2200);
+            removeUnlockListeners();
+          })
+          .catch(() => {
+            syncMusicButtons(false);
+          });
+      }
+    }
+
+    function pauseSoothingPlayback() {
+      rampVolume(0.0, 360, () => {
+        audio.pause();
+        syncMusicButtons(false);
+      });
+    }
+
+    // Toggle button handler on every card
+    document.querySelectorAll(".music-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!audio.paused) {
+          userMuted = true;
+          removeUnlockListeners();
+          pauseSoothingPlayback();
+        } else {
+          userMuted = false;
+          startSoothingPlayback();
+        }
+      });
+    });
+
+    // Unlock & gently fade in on first guest touch/scroll/click if autoplay was deferred
+    const unlockEvents = ["pointerdown", "touchstart", "click", "keydown"];
+    function onFirstGesture(e) {
+      if (e.target && e.target.closest && e.target.closest(".music-toggle-btn")) {
+        return;
+      }
+      startSoothingPlayback();
+    }
+    function removeUnlockListeners() {
+      unlockEvents.forEach((evName) =>
+        document.removeEventListener(evName, onFirstGesture, true)
+      );
+      window.removeEventListener("scroll", onFirstScroll, { passive: true });
+    }
+    function onFirstScroll() {
+      startSoothingPlayback();
+    }
+
+    unlockEvents.forEach((evName) =>
+      document.addEventListener(evName, onFirstGesture, { capture: true, passive: true })
+    );
+    window.addEventListener("scroll", onFirstScroll, { passive: true });
+
+    // Pause cleanly when phone locks or switches back to WhatsApp; resume softly on return
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (!audio.paused) {
+          audio.pause();
+          syncMusicButtons(false);
+        }
+      } else if (!userMuted) {
+        startSoothingPlayback();
+      }
+    });
+
+    audio.addEventListener("play", () => syncMusicButtons(true));
+    audio.addEventListener("pause", () => syncMusicButtons(false));
+
+    // Attempt immediate gentle start on load
+    startSoothingPlayback();
+  }
+
+  /* --------------------------------------------------------------------------
      BOOT
      -------------------------------------------------------------------------- */
   document.addEventListener("DOMContentLoaded", () => {
@@ -1306,5 +1504,6 @@
     setupVenueCopy();
     setupGlobalEscapeKey();
     setupScrollAnimations();
+    setupBackgroundMusic();
   });
 })();
